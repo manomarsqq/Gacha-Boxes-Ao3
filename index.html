@@ -72,6 +72,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel-2); }
 .seg button { font: 600 13px/1 var(--f-body); border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; background: transparent; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { display: none; }
 /* the preview copies AO3's own page: its font, text size, and paragraph rules */
 .pv-scroll { overflow: auto; border-radius: 8px; border: 1px solid var(--line); margin-top: 10px; }
 .pv-page { background: #ffffff; color: #2a2a2a; font: 16px/1.125 "Lucida Grande", "Lucida Sans Unicode", Verdana, Helvetica, sans-serif; padding: 8px 14px; margin: 0 auto; min-height: 120px; }
@@ -87,7 +88,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 @media (max-width: 480px) { .panel { padding: 14px 10px; } .pv-page, .pv-page.phone { width: auto; padding: 8px 4px; } }
 </style>
 </head>
-<body>
+<body data-site="ao3">
 
 <!-- The Work Skin, kept in step with the .css file by ../build.py -->
 <script type="text/plain" id="skin-css">
@@ -455,21 +456,26 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 <div class="page">
   <header class="top">
     <div>
-      <h1><span>Gacha boxes</span> for AO3</h1>
+      <h1><span>Gacha boxes</span> for <span id="site-name">AO3</span></h1>
       <p class="top-sub">Turn Omni Gacha and Chaos Gacha boxes into cards, quest boards and panels for your chapter. Paste the plain box you already wrote, or fill one in.</p>
     </div>
-    <div class="top-actions"><button type="button" class="btn-ghost" id="example-btn">Load the example</button><button type="button" class="btn-ghost danger" id="clear-btn">Clear</button></div>
+    <div class="top-actions"><div class="seg" id="sites" role="group" aria-label="Where you post"><button type="button" data-site-btn="ao3" aria-pressed="true">AO3</button><button type="button" data-site-btn="fl" aria-pressed="false">Fiction.live</button></div><button type="button" class="btn-ghost" id="example-btn">Load the example</button><button type="button" class="btn-ghost danger" id="clear-btn">Clear</button></div>
   </header>
   <section class="panel">
-    <h2><span class="step-no">1</span> Install the Work Skin (once per work)</h2>
-    <ol>
+    <h2><span class="step-no">1</span> <span data-for="ao3">Install the Work Skin (once per work)</span><span data-for="fl">Install the story CSS (once per story)</span></h2>
+    <ol data-for="ao3">
       <li>On AO3, go to <b>Dashboard → Skins → My Work Skins → Create Work Skin</b>.</li>
       <li>Give it any title, paste the Work Skin into the <b>CSS</b> box, and submit.</li>
       <li>On your fic's <b>Edit</b> page, pick it under <b>Select Work Skin</b> and post.</li>
     </ol>
-    <p class="hint" style="margin-bottom:10px">A work can only use <b>one</b> skin. If yours already has one, open that skin and paste this under what's there.</p>
-    <div class="bar"><button type="button" class="btn" id="copy-skin">Copy the Work Skin</button><span class="status" id="skin-status" aria-live="polite"></span></div>
-    <details><summary>Show the Work Skin code</summary><textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea></details>
+    <ol data-for="fl">
+      <li>In your story's menu, open <b>Story Settings</b> and tick the box that turns on <b>scripting</b>. Fiction.live only loads a story's CSS when scripting is on.</li>
+      <li>Open your story's CSS page: the story's address with <b>/css</b> on the end, like <code>fiction.live/stories/My-Story/AbC123xyz/css</code>.</li>
+      <li>Paste the story CSS there and save.</li>
+    </ol>
+    <p class="hint" style="margin-bottom:10px"><span data-for="ao3">A work can only use <b>one</b> skin. If yours already has one, open that skin and paste this under what's there.</span><span data-for="fl">A story has one CSS page. If yours already has CSS on it, paste this under what's there.</span></p>
+    <div class="bar"><button type="button" class="btn" id="copy-skin"><span data-for="ao3">Copy the Work Skin</span><span data-for="fl">Copy the story CSS</span></button><span class="status" id="skin-status" aria-live="polite"></span></div>
+    <details><summary><span data-for="ao3">Show the Work Skin code</span><span data-for="fl">Show the story CSS</span></summary><textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea></details>
   </section>
   <div class="work">
     <section class="panel ed">
@@ -503,14 +509,67 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
       </section>
       <section class="panel">
         <h2><span class="step-no">3</span> Copy into your chapter</h2>
-        <ol><li>In your chapter's editor on AO3, switch to <b>HTML</b> (not Rich Text).</li><li>Paste the code where the box goes. Boxes from different scenes each have their own <b>Copy this box</b> button.</li></ol>
+        <ol data-for="ao3"><li>In your chapter's editor on AO3, switch to <b>HTML</b> (not Rich Text).</li><li>Paste the code where the box goes. Boxes from different scenes each have their own <b>Copy this box</b> button.</li></ol>
+        <ol data-for="fl"><li>In the chapter editor on Fiction.live, add a <b>Scripting Code Block</b> where the box goes.</li><li>Paste the code inside it. Boxes from different scenes each have their own <b>Copy this box</b> button, for a block of their own.</li><li>Fiction.live shows authors the code, not the result. To see what readers see, open the chapter in a private window.</li></ol>
         <div class="bar"><button type="button" class="btn" id="copy-code">Copy all the boxes</button><span class="status" id="code-status" aria-live="polite"></span></div>
-        <textarea class="code" id="code-out" readonly spellcheck="false" aria-label="Code for AO3"></textarea>
+        <textarea class="code" id="code-out" readonly spellcheck="false" aria-label="Code for your chapter"></textarea>
         <p class="hint" style="margin-top:10px">To edit a box later, copy its code out of your chapter and paste it in step 2. Your boxes are also saved in this browser as you work.</p>
       </section>
     </div>
   </div>
 </div>
+
+<!-- The Fiction.live story CSS. @@SKIN@@ is filled with the Work Skin above; build.py writes the result to fiction-live.css. -->
+<script type="text/plain" id="fl-css">
+/* =====================================================================
+   GACHA BOXES: Fiction.live story CSS (Omni Gacha and Chaos Gacha)
+
+   HOW TO INSTALL (once per story)
+   1. In your story's menu, open Story Settings and tick the box that
+      turns on scripting. Fiction.live only loads a story's CSS when
+      scripting is on.
+   2. Open your story's CSS page: your story's address with /css on the
+      end, e.g. fiction.live/stories/My-Story/AbC123xyz/css
+   3. Paste this whole file there and save. If the story already has
+      CSS, paste this under it. Every class here starts with "gx-".
+
+   Sections 1 to 7 are the same as the AO3 Work Skin. Section 8 is
+   Fiction.live's own: the button that opens a sealed token.
+   ===================================================================== */
+
+@@SKIN@@
+
+
+/* =====================================================================
+   8. FICTION.LIVE
+   Fiction.live draws every scripted button as
+   <fl-ui class="inStoryButton btn">. On a seal it drops the site's look
+   and fills the whole seal, so the reader can click anywhere on it.
+   The token that was just opened gets "gx-new" and grows in.
+   ===================================================================== */
+.gx-sealed .gx-seal fl-ui.inStoryButton,
+.gx-sealed .gx-seal fl-ui.inStoryButton:hover {
+  display: block;
+  width: auto;
+  margin: -0.8em -1em -0.9em;
+  padding: 0.8em 1em 0.9em;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  text-align: center;
+  cursor: pointer;
+}
+.gx-sealed .gx-new { animation: gx-open 0.5s ease-out both; }
+@keyframes gx-open {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+</script>
 
 <script>
 (function () {
@@ -557,7 +616,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   skinStyle.textContent = scope(RAW_SKIN);
   document.head.appendChild(skinStyle);
   $("#skin-out").value = RAW_SKIN;
-  $("#copy-skin").addEventListener("click", function () { copy(RAW_SKIN, $("#skin-status")); });
+  $("#copy-skin").addEventListener("click", function () { copy($("#skin-out").value, $("#skin-status")); });
   /* preview switches: page colour, width, skin on or off */
   document.querySelectorAll("[data-pv]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -953,6 +1012,105 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
     return { look: look, boxes: boxes };
   }
 
+  /* ---------- Code for Fiction.live ----------
+     Fiction.live runs a Scripting Code Block through its own little language ({if}, {set},
+     {button}, {refresh}) and then shows the HTML that's left, classes included. Most boxes are
+     plain HTML in there. A sealed token is a real button: a click sets a story variable and
+     redraws the chapter, and the box shows in place of the seal. Variables, per code block:
+       <id>t1, t2…  which tokens are open
+       <id>l        the one opened last, so only that one grows in
+       <id>i        set once, so the others start at 0
+     The same way as the Speech Cabinet (Disco Elysium) builder. The preview runs this code
+     through flRun() below. */
+  var FL_CSS = $("#fl-css").textContent.trim().replace("@@SKIN@@", RAW_SKIN.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "").trim()) + "\n";
+  function hashStr(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function toB64(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function fromB64(s) { return decodeURIComponent(escape(atob(s))); }
+  /* Fiction.live's editor stores & < > on its own, braces would read as commands and // starts a comment */
+  function flText(html) {
+    return html.replace(/&lt;/g, "‹").replace(/&gt;/g, "›").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+      .replace(/\{/g, "(").replace(/\}/g, ")").replace(/([^:])\/\//g, "$1/​/");
+  }
+  /* Fiction.live rewrites every attribute with double quotes before it runs a script, so labels are single-quoted */
+  function flBtn(label, sets) {
+    return "{button '" + label.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "'}" +
+      sets.map(function (s) { return "{set " + s + "}"; }).join("") + "{refresh}{/button}";
+  }
+  function buildFL(boxes, look) {
+    var json = JSON.stringify({ look: look, boxes: boxes });
+    var id = "gx" + hashStr(json).slice(0, 6), L = id + "l", n = 0, zero = [];
+    var parts = boxes.map(function (b) {
+      if (!(b.type === "item" && b.sealed)) return flText(boxHTML(b, look));
+      var k = ++n, T = id + "t" + k;
+      zero.push("{set " + T + " 0}");
+      var label = flText('<span class="gx-big">' + (b.token ? stars(b.token) : "✦") + '</span> <span class="gx-tap">' +
+        fmt(b.sealText || (b.token ? "Open the " + tokenName(b.token) : "Pull")) + "</span>");
+      var open = flText(boxHTML(Object.assign({}, b, { sealed: false }), look)).replace('class="gx-box', 'class="gx-box@@NEW@@')
+        .replace("@@NEW@@", "{if " + L + " == " + k + "} gx-new{/if}");
+      return '<div class="gx-sealed">{if ' + T + "}" + open + "{/if}{else}" +
+        '<p class="gx-seal gx-s-' + look + '">' + flBtn(label, [T + " 1", L + " " + k]) + "</p>{/else}</div>";
+    });
+    var top = ["// Gacha boxes for Fiction.live: all of this goes inside one Scripting Code Block.", "// gacha-boxes-data " + toB64(json)];
+    if (n) top.push("{if not " + id + "i}{set " + id + "i 1}{set " + L + " 0}" + zero.join("") + "{/if}");
+    return top.concat(parts).join("\n");
+  }
+  /* boxes from every Fiction.live code block in what was pasted */
+  function readFL(src) {
+    var re = /gacha-boxes-data\s+([A-Za-z0-9+\/=]+)/g, m, look = "", boxes = [];
+    while ((m = re.exec(src))) {
+      try { var d = JSON.parse(fromB64(m[1])); if (d.look) look = d.look; boxes = boxes.concat(d.boxes || []); } catch (e) { /* a damaged line: skip it */ }
+    }
+    return { look: look, boxes: boxes };
+  }
+
+  /* A tiny runner for the part of Fiction.live's language that buildFL() writes, for the preview. */
+  function flParse(src) {
+    src = src.replace(/^[ \t]*\/\/.*$/gm, "");
+    var re = /\{(\/?)(if|elseif|else|button|set|refresh)\b([^}]*)\}/g, root = { kids: [] }, stack = [root], m, last = 0;
+    var top = function () { return stack[stack.length - 1]; };
+    while ((m = re.exec(src))) {
+      if (m.index > last) top().kids.push({ t: "text", v: src.slice(last, m.index) });
+      last = re.lastIndex;
+      if (m[1]) { if (stack.length > 1) stack.pop(); continue; }
+      if (m[2] === "set") top().kids.push({ t: "set", v: m[3].trim() });
+      else if (m[2] === "refresh") top().kids.push({ t: "refresh" });
+      else { var nd = { t: m[2], v: m[3].trim(), kids: [] }; top().kids.push(nd); stack.push(nd); }
+    }
+    if (last < src.length) root.kids.push({ t: "text", v: src.slice(last) });
+    return root.kids;
+  }
+  function flEval(e, vars) {
+    var js = e.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(and|or|not)\b|\b[A-Za-z_]\w*\b/g, function (tok, kw) {
+      if (tok.charAt(0) === '"' || tok.charAt(0) === "'") return tok;
+      if (kw) return kw === "and" ? "&&" : kw === "or" ? "||" : "!";
+      return "v[" + JSON.stringify(tok) + "]";
+    });
+    try { return new Function("v", "return (" + js + ");")(vars); } catch (x) { return undefined; }
+  }
+  function flSet(s, vars) { var m = s.match(/^(\w+)\s+([\s\S]+)$/); if (m) vars[m[1]] = flEval(m[2], vars); }
+  function flRun(nodes, vars, buttons) {
+    var html = "", done = true;
+    nodes.forEach(function (nd) {
+      if (nd.t === "text") { html += nd.v; return; }
+      if (nd.t === "set") { flSet(nd.v, vars); return; }
+      if (nd.t === "if") { done = !!flEval(nd.v, vars); if (done) html += flRun(nd.kids, vars, buttons); return; }
+      if (nd.t === "elseif") { if (!done && flEval(nd.v, vars)) { done = true; html += flRun(nd.kids, vars, buttons); } return; }
+      if (nd.t === "else") { if (!done) { done = true; html += flRun(nd.kids, vars, buttons); } return; }
+      if (nd.t === "button") {
+        buttons.push(nd.kids);
+        html += '<fl-ui class="inStoryButton btn" role="button" tabindex="0" data-b="' + (buttons.length - 1) + '">' + flEval(nd.v, vars) + "</fl-ui>";
+      }
+    });
+    return html;
+  }
+  /* The preview's own copy of the skin: AO3 puts "#workskin" in front of every rule, and so does
+     the preview. @keyframes can't take that, so they go in as they are. */
+  function scopeFL(css) {
+    var frames = [];
+    css = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, function (k) { frames.push(k); return ""; });
+    return scope(css) + "\n" + frames.join("\n");
+  }
+
   /* ---------- State ---------- */
   var KEY = "gacha-boxes-ao3:v1", LOOKS = [["card", "Star card"], ["hud", "Panel"], ["term", "Terminal"], ["bronze", "Bronze plate"], ["field", "Field issue"]];
   var TYPE_LABEL = { item: "Item or pull", board: "Quest board", done: "Quest finished", feat: "Feat or deed", panel: "Panel (tickets, slots, status)", curse: "Curse" };
@@ -1036,10 +1194,39 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
         '<button type="button" class="icon-btn" data-act="dup" title="Duplicate" aria-label="Duplicate">⧉</button><button type="button" class="icon-btn" data-act="del" title="Delete" aria-label="Delete">×</button></span></div>' + fieldsHTML(b, i) + "</div>";
     }).join("") : '<p class="hint">No boxes yet. Paste one from a chapter, or add one below.</p>';
   }
+  /* ---------- AO3 or Fiction.live ---------- */
+  var SITE_KEY = "gacha-boxes-ao3:site", site = "ao3", flCode = "", flVars = {}, flButtons = [];
+  try { site = localStorage.getItem(SITE_KEY) === "fl" ? "fl" : "ao3"; } catch (e) { /* fine */ }
+  function codeFor(boxes) { return site === "fl" ? buildFL(boxes, state.look) : boxes.map(function (b) { return boxHTML(b, state.look); }).join("\n\n"); }
+  var INTRO = { ao3: "The story goes on around the box, in AO3's own type.", fl: "The story goes on around the box. Click a sealed token to open it." };
+  function drawFL() { flButtons = []; ws.innerHTML = "<p>" + INTRO.fl + "</p>\n" + flRun(flParse(flCode), flVars, flButtons); }
+  function pressFL(b) { flRun(flButtons[Number(b.dataset.b)] || [], flVars, []); drawFL(); }
+  ws.addEventListener("click", function (e) { var b = e.target.closest("fl-ui[data-b]"); if (b) pressFL(b); });
+  ws.addEventListener("keydown", function (e) {
+    var b = e.target.closest("fl-ui[data-b]");
+    if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pressFL(b); var again = $("fl-ui[data-b]", ws); if (again) again.focus(); }
+  });
+  function setSite(s) {
+    site = s === "fl" ? "fl" : "ao3";
+    try { localStorage.setItem(SITE_KEY, site); } catch (e) { /* fine */ }
+    document.body.setAttribute("data-site", site);
+    document.querySelectorAll("[data-site-btn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.siteBtn === site)); });
+    var name = site === "fl" ? "Fiction.live" : "AO3";
+    $("#site-name").textContent = name; document.title = "Gacha Boxes for " + name;
+    $("#skin-out").value = site === "fl" ? FL_CSS : RAW_SKIN;
+    $("#skin-out").setAttribute("aria-label", site === "fl" ? "Story CSS" : "Work Skin CSS");
+    skinStyle.textContent = site === "fl" ? scopeFL(FL_CSS) : scope(RAW_SKIN);
+    var rev = $('[data-pv="reversi:on"]'); if (rev) rev.textContent = site === "fl" ? "Dark page" : "Reversi (dark)";
+    $("#copy-code").textContent = site === "fl" ? "Copy all the boxes, as one code block" : "Copy all the boxes";
+    render();
+  }
+  document.querySelectorAll("[data-site-btn]").forEach(function (b) { b.addEventListener("click", function () { setSite(b.dataset.siteBtn); }); });
+
   function render() {
     var html = state.boxes.map(function (b) { return boxHTML(b, state.look); });
-    ws.innerHTML = (html.length ? "<p>The story goes on around the box, in AO3's own type.</p>\n" : "") + html.join("\n");
-    $("#code-out").value = html.join("\n\n");
+    if (site === "fl" && html.length) { flCode = buildFL(state.boxes, state.look); flVars = {}; drawFL(); }
+    else ws.innerHTML = (html.length ? "<p>" + INTRO.ao3 + "</p>\n" : "") + html.join("\n");
+    $("#code-out").value = site === "fl" && html.length ? flCode : html.join("\n\n");
     document.querySelectorAll("[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.look === state.look)); });
     save();
   }
@@ -1062,7 +1249,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   items.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-act]"); if (!btn) return;
     var it = btn.closest(".it"), i = Number(it.dataset.i), b = state.boxes[i], a = btn.dataset.act, q = btn.closest("[data-q]");
-    if (a === "copy") { copy(boxHTML(b, state.look), $(".status", it)); return; }
+    if (a === "copy") { copy(codeFor([b]), $(".status", it)); return; }
     if (a === "q-add") b.quests.push(blankQuest());
     if (a === "q-del") b.quests.splice(Number(q.dataset.q), 1);
     if (a === "up") state.boxes.splice(i - 1, 0, state.boxes.splice(i, 1)[0]);
@@ -1080,7 +1267,8 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   /* ---------- Paste, copy, clear ---------- */
   $("#paste-btn").addEventListener("click", function () {
     var src = $("#paste-in").value, st = $("#paste-status"), got;
-    if (/class="gx-/.test(src)) { got = readHTML(src); if (got.look) state.look = got.look; got = got.boxes; } else got = readText(src);
+    if (/gacha-boxes-data\s/.test(src)) { got = readFL(src); if (got.look) state.look = got.look; got = got.boxes; }
+    else if (/class="gx-/.test(src)) { got = readHTML(src); if (got.look) state.look = got.look; got = got.boxes; } else got = readText(src);
     got = (tidy({ look: "card", boxes: got }) || { boxes: [] }).boxes;
     if (!got.length) { st.className = "hint bad"; st.textContent = "No box found in that. Paste the whole box, or the chapter it's in."; return; }
     state.boxes = $("#paste-add").checked ? state.boxes.concat(got) : got;
@@ -1095,7 +1283,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
     b.dataset.armed = "1"; b.textContent = "Click again to clear";
     setTimeout(function () { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = "Clear"; } }, 3500);
   });
-  all();
+  renderEditor(); setSite(site);
 
 })();
 </script>

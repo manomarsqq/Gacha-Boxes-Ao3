@@ -1,6 +1,6 @@
 # Gacha Boxes for AO3
 
-Turns Omni Gacha and Chaos Gacha boxes into cards, quest boards and panels for an AO3 chapter.
+Turns Omni Gacha and Chaos Gacha boxes into cards, quest boards and panels for an AO3 or Fiction.live chapter. The switch at the top of the builder picks the site.
 
 **To use it:** open the builder at https://manomarsqq.github.io/Gacha-Boxes-Ao3/, or open `index.html` in a browser. Nothing to install.
 
@@ -19,9 +19,23 @@ A work can only use one Work Skin. If yours already has one, paste this CSS unde
 
 To change a box later, paste its code back in.
 
+## Using it on Fiction.live
+
+Fiction.live lets stories run scripts, so there a sealed token is a real button: the click opens it, and the box grows in where the seal was.
+
+1. **Once per story:** open *Story Settings* and turn on scripting. Fiction.live only loads a story's CSS when scripting is on. Then open your story's CSS page (the story's address with `/css` on the end), paste the story CSS (the button in the builder, or `fiction-live.css`) and save. If the story already has CSS, paste this under it.
+2. Switch the builder to **Fiction.live**, make the boxes and copy them.
+3. In the chapter editor, add a **Scripting Code Block** and paste the code inside it. Boxes from different scenes each have a **Copy this box** button, for a block of their own.
+4. Fiction.live shows authors the code instead of the result, so open the chapter in a private window to see what readers see.
+
+To change a box later, copy the code back out of the code block and paste it into the builder. Several blocks pasted together all load.
+
+This hasn't been tried on a live Fiction.live story yet. It follows the [Disco Elysium builder](https://github.com/manomarsqq/Disco-Elysium-Ao3)'s way of doing it, but Fiction.live's own styles could still change how the boxes look.
+
 ## Files
 
 - `index.html`: the builder, with the skin copied inside it.
-- `gacha-work-skin.css`: the Work Skin. Edit this one, then run `py build.py` in this folder. It checks the CSS against AO3's rules and copies it into `index.html`.
+- `gacha-work-skin.css`: the Work Skin. Edit this one, then run `py build.py` in this folder. It checks the CSS against AO3's rules, copies it into `index.html` and writes `fiction-live.css`.
+- `fiction-live.css`: the Fiction.live story CSS, made by `build.py`: the Work Skin plus the button that opens a sealed token. That last part lives in `index.html`, in the `fl-css` block.
 
 Readers who hide creator styles, or download the work, get the same text as plain paragraphs.

@@ -1,6 +1,6 @@
 """Check each Work Skin against AO3's own CSS rules, then copy it into its builder page.
 
-    py build.py          check and copy
+    py build.py          check and copy (and write fiction-live.css, if the page has a Fiction.live switch)
     py build.py --check  only check
 
 Run it in this folder after changing the *-work-skin.css file. AO3 refuses a skin if even one line breaks
@@ -110,6 +110,15 @@ def main():
         if new != html:
             page.write_text(new, encoding="utf-8", newline="\n")
             print("    copied into index.html")
+        # a page with a Fiction.live switch also gets its story CSS: the skin plus the page's fl-css block
+        fl = re.search(r'<script type="text/plain" id="fl-css">(.*?)</script>', new, flags=re.S)
+        if fl:
+            body = re.sub(r"^\s*/\*.*?\*/\s*", "", css, count=1, flags=re.S).strip()
+            out = fl.group(1).strip().replace("@@SKIN@@", body) + "\n"
+            dest = ROOT / "fiction-live.css"
+            if not dest.exists() or dest.read_text(encoding="utf-8") != out:
+                dest.write_text(out, encoding="utf-8", newline="\n")
+                print("    wrote fiction-live.css")
     sys.exit(bad)
 
 
