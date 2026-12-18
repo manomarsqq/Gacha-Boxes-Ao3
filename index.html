@@ -314,7 +314,7 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 /* =====================================================================
    6. SEALED BOXES
    The token sits closed until the reader clicks it. No scripts: it's a
-   plain <details> element. In a downloaded copy it opens by itself or
+   plain details element. In a downloaded copy it opens by itself or
    shows the line as text.
    ===================================================================== */
 .gx-sealed { margin: 1.6em auto; max-width: 35em; padding: 0; text-align: center; }
@@ -336,7 +336,7 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 .gx-sealed .gx-seal p { display: inline; margin: 0; padding: 0; }    /* in case AO3 wraps the words in a paragraph */
 .gx-sealed .gx-big { display: block; font-size: 1.9em; line-height: 1.2; letter-spacing: 0.08em; }
 .gx-sealed .gx-tap { display: block; font-size: 0.78em; letter-spacing: 0.1em; opacity: 0.8; }
-.gx-sealed[open] > .gx-seal { display: none; }
+.gx-sealed[open] .gx-seal { display: none; }
 
 
 /* =====================================================================
@@ -542,10 +542,12 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 
 /* =====================================================================
    8. FICTION.LIVE
-   Fiction.live draws every scripted button as
-   <fl-ui class="inStoryButton btn">. On a seal it drops the site's look
-   and fills the whole seal, so the reader can click anywhere on it.
-   The token that was just opened gets "gx-new" and grows in.
+   Fiction.live draws every scripted button as an fl-ui element with
+   the classes inStoryButton and btn. On a seal it drops the site's
+   look and fills the whole seal, so the reader can click anywhere on
+   it. The token that was just opened gets "gx-new" and grows in.
+   This file names no HTML tags in angle brackets and uses no child
+   selectors, because Fiction.live stores those characters as HTML.
    ===================================================================== */
 .gx-sealed .gx-seal fl-ui.inStoryButton,
 .gx-sealed .gx-seal fl-ui.inStoryButton:hover {

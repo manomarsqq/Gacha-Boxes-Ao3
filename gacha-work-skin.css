@@ -220,7 +220,7 @@
 /* =====================================================================
    6. SEALED BOXES
    The token sits closed until the reader clicks it. No scripts: it's a
-   plain <details> element. In a downloaded copy it opens by itself or
+   plain details element. In a downloaded copy it opens by itself or
    shows the line as text.
    ===================================================================== */
 .gx-sealed { margin: 1.6em auto; max-width: 35em; padding: 0; text-align: center; }
@@ -242,7 +242,7 @@
 .gx-sealed .gx-seal p { display: inline; margin: 0; padding: 0; }    /* in case AO3 wraps the words in a paragraph */
 .gx-sealed .gx-big { display: block; font-size: 1.9em; line-height: 1.2; letter-spacing: 0.08em; }
 .gx-sealed .gx-tap { display: block; font-size: 0.78em; letter-spacing: 0.1em; opacity: 0.8; }
-.gx-sealed[open] > .gx-seal { display: none; }
+.gx-sealed[open] .gx-seal { display: none; }
 
 
 /* =====================================================================
