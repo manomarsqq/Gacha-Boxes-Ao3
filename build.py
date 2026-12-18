@@ -114,12 +114,58 @@ def main():
         fl = re.search(r'<script type="text/plain" id="fl-css">(.*?)</script>', new, flags=re.S)
         if fl:
             body = re.sub(r"^\s*/\*.*?\*/\s*", "", css, count=1, flags=re.S).strip()
-            out = fl.group(1).strip().replace("@@SKIN@@", body) + "\n"
+            out = strong_fl(fl.group(1).strip().replace("@@SKIN@@", body)) + "\n"
             dest = ROOT / "fiction-live.css"
             if not dest.exists() or dest.read_text(encoding="utf-8") != out:
                 dest.write_text(out, encoding="utf-8", newline="\n")
                 print("    wrote fiction-live.css")
     sys.exit(bad)
+
+
+FL_PREFIX = ":is(body, #gx) "
+
+
+def split_top(sel):
+    """Split a selector list on the commas that aren't inside brackets."""
+    parts, depth, last = [], 0, 0
+    for i, c in enumerate(sel):
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+        elif c == "," and not depth:
+            parts.append(sel[last:i])
+            last = i + 1
+    parts.append(sel[last:])
+    return parts
+
+
+def strong_fl(css):
+    """Fiction.live's styles for chapter text outrank a plain class, so every rule
+    outside an @-block gets a prefix that counts as an id. Same as strongFL in the page."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        c, b = css.find("/*", i), css.find("{", i)
+        if b < 0:
+            out.append(css[i:])
+            break
+        if 0 <= c < b:
+            e = css.find("*/", c) + 2
+            out.append(css[i:e])
+            i = e
+            continue
+        sel, depth, j = css[i:b], 1, b + 1
+        while j < n and depth:
+            depth += {"{": 1, "}": -1}.get(css[j], 0)
+            j += 1
+        if re.match(r"\s*@", sel):
+            out.append(sel)
+        else:
+            out.append(",".join(re.match(r"(\s*)([\s\S]*)", p).group(1) + FL_PREFIX + re.match(r"(\s*)([\s\S]*)", p).group(2)
+                                for p in split_top(sel)))
+        out.append(css[b:j])
+        i = j
+    return "".join(out)
 
 
 if __name__ == "__main__":

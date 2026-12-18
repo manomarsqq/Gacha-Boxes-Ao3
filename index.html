@@ -535,7 +535,8 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 
    Sections 1 to 7 are the same as the AO3 Work Skin. Sections 8 and 9
    are Fiction.live's own: the button that opens a sealed token, and
-   what the story's author sees.
+   what the story's author sees. Every rule starts with :is(body, #gx)
+   so that it outranks Fiction.live's own styles for chapter text.
    ===================================================================== */
 
 @@SKIN@@
@@ -1055,6 +1056,35 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
      The same way as the Speech Cabinet (Disco Elysium) builder. The preview runs this code
      through flRun() below. */
   var FL_CSS = $("#fl-css").textContent.trim().replace("@@SKIN@@", RAW_SKIN.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "").trim()) + "\n";
+  /* Fiction.live's styles for chapter text (".nodeDetail .fieldBody p" zeroes every paragraph's
+     margins) outrank a plain class, so each rule of the story CSS gets a prefix that counts as an id.
+     The builder's own preview uses FL_CSS without it. */
+  var FL_PREFIX = ":is(body, #gx) ";
+  function splitTop(sel) {
+    var parts = [], d = 0, last = 0;
+    for (var i = 0; i < sel.length; i++) {
+      var c = sel[i];
+      if (c === "(") d++; else if (c === ")") d--; else if (c === "," && !d) { parts.push(sel.slice(last, i)); last = i + 1; }
+    }
+    parts.push(sel.slice(last));
+    return parts;
+  }
+  function strongFL(css) {
+    var out = "", i = 0, n = css.length;
+    while (i < n) {
+      var c = css.indexOf("/*", i), b = css.indexOf("{", i);
+      if (b < 0) { out += css.slice(i); break; }
+      if (c >= 0 && c < b) { var e = css.indexOf("*/", c) + 2; out += css.slice(i, e); i = e; continue; }
+      var sel = css.slice(i, b), d = 1, j = b + 1;
+      while (j < n && d) { if (css[j] === "{") d++; else if (css[j] === "}") d--; j++; }
+      out += (/^\s*@/.test(sel) ? sel : splitTop(sel).map(function (p) {
+        var m = p.match(/^(\s*)([\s\S]*)$/); return m[1] + FL_PREFIX + m[2];
+      }).join(",")) + css.slice(b, j);
+      i = j;
+    }
+    return out;
+  }
+  var FL_CSS_OUT = strongFL(FL_CSS);
   function hashStr(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function toB64(s) { return btoa(unescape(encodeURIComponent(s))); }
   function fromB64(s) { return decodeURIComponent(escape(atob(s))); }
@@ -1252,7 +1282,7 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
     document.querySelectorAll("[data-site-btn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.siteBtn === site)); });
     var name = site === "fl" ? "Fiction.live" : "AO3";
     $("#site-name").textContent = name; document.title = "Gacha Boxes for " + name;
-    $("#skin-out").value = site === "fl" ? FL_CSS : RAW_SKIN;
+    $("#skin-out").value = site === "fl" ? FL_CSS_OUT : RAW_SKIN;
     $("#skin-out").setAttribute("aria-label", site === "fl" ? "Story CSS" : "Work Skin CSS");
     skinStyle.textContent = site === "fl" ? scopeFL(FL_CSS) : scope(RAW_SKIN);
     var rev = $('[data-pv="reversi:on"]'); if (rev) rev.textContent = site === "fl" ? "Dark page" : "Reversi (dark)";
