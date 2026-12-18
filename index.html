@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gacha Boxes for AO3</title>
+<style>
+/* Builder page: editor on the left, AO3 preview and code on the right; one column on phones. */
+:root {
+  --bg: #f3eee1; --panel: #ffffff; --panel-2: #faf7ef; --ink: #1c1a17; --muted: #675f54; --line: #ddd4bf;
+  --accent: #8a5d00; --accent-ink: #ffffff; --ok: #1d7a3b; --bad: #b3261e;
+  --f-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --f-mono: ui-monospace, Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0e0c; --panel: #191714; --panel-2: #221f1b; --ink: #eee9e0; --muted: #a69d90; --line: #37322b;
+    --accent: #f1c531; --accent-ink: #2a1f03; --ok: #6fd38e; --bad: #ff8f85; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.page { max-width: 1440px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 16px; }
+.page > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.top h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.top h1 span { color: var(--accent); }
+.top-sub { margin: 6px 0 0; color: var(--muted); max-width: 66ch; }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.panel h2 { margin: 0 0 10px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 700; flex: none; }
+.panel ol { margin: 0 0 12px; padding-left: 20px; }
+.panel ol li { margin-bottom: 2px; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 0; }
+.hint.ok { color: var(--ok); }
+.hint.bad { color: var(--bad); }
+.hint code { font: 12.5px var(--f-mono); background: var(--panel-2); padding: 1px 4px; border-radius: 4px; }
+.btn, .btn-ghost, .btn-small { font: 600 14px/1 var(--f-body); border-radius: 8px; cursor: pointer; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover, .btn-small:hover { border-color: var(--muted); }
+.btn-ghost.danger { color: var(--bad); }
+.btn-small { padding: 7px 10px; font-size: 13px; background: var(--panel-2); color: var(--ink); border-color: var(--line); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.status { font-size: 13.5px; color: var(--ok); }
+.field { display: grid; gap: 3px; min-width: 0; align-content: start; }
+.field > label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.ed input[type=text], .ed input[type=url], .ed select, .ed textarea, textarea.code, textarea.paste {
+  width: 100%; font: 14px/1.4 var(--f-body); color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px;
+}
+.ed input:focus, .ed select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+textarea { resize: vertical; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 10px; }
+.wide { grid-column: 1 / -1; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.panel > details > summary { cursor: pointer; font-weight: 600; font-size: 14px; margin-top: 10px; }
+textarea.code { font: 12.5px/1.45 var(--f-mono); min-height: 150px; margin-top: 10px; white-space: pre; overflow: auto; }
+textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.col-right { display: grid; gap: 16px; min-width: 0; }
+.items { display: grid; gap: 10px; margin: 12px 0; }
+.it { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 9px; padding: 10px; background: var(--panel); display: grid; gap: 8px; min-width: 0; }
+.it-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 600; font-size: 14px; }
+.it-tools { margin-left: auto; display: flex; gap: 4px; }
+.icon-btn { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 7px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 15px/1 var(--f-body); padding: 0; }
+.icon-btn:hover { border-color: var(--muted); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.sub { border: 1px solid var(--line); border-radius: 8px; padding: 9px; background: var(--panel-2); display: grid; gap: 8px; }
+.sub input, .sub select, .sub textarea { background: var(--panel) !important; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel-2); }
+.seg button { font: 600 13px/1 var(--f-body); border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; background: transparent; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+/* the preview copies AO3's own page: its font, text size, and paragraph rules */
+.pv-scroll { overflow: auto; border-radius: 8px; border: 1px solid var(--line); margin-top: 10px; }
+.pv-page { background: #ffffff; color: #2a2a2a; font: 16px/1.125 "Lucida Grande", "Lucida Sans Unicode", Verdana, Helvetica, sans-serif; padding: 8px 14px; margin: 0 auto; min-height: 120px; }
+.pv-page.reversi { background: #333333; color: #eeeeee; }
+.pv-page.phone { width: 375px; padding: 8px 10px; }
+#workskin { font-size: 1.08em; line-height: 1.5; padding: 0 0.25em; word-wrap: break-word; position: relative; overflow-x: auto; overflow-y: hidden; }
+#workskin * { box-sizing: content-box; }
+.userstuff p, .userstuff details { margin: 1.286em auto; padding: 0; }
+.userstuff img { max-width: 100%; height: auto; }
+.userstuff hr { width: 33%; margin: 0.875em auto 1.2525em; border: 1px solid; }
+@media (max-width: 980px) { .work { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 981px) { .col-right { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; } }
+@media (max-width: 480px) { .panel { padding: 14px 10px; } .pv-page, .pv-page.phone { width: auto; padding: 8px 4px; } }
+</style>
+</head>
+<body>
+
+<!-- The Work Skin, kept in step with the .css file by ../build.py -->
+<script type="text/plain" id="skin-css">
+/* =====================================================================
+   GACHA BOXES: AO3 Work Skin (Omni Gacha and Chaos Gacha)
+
+   HOW TO INSTALL
+   AO3 Dashboard > Skins > My Work Skins > Create Work Skin, paste this
+   whole file, save. Then on your work's Edit page pick it under
+   "Select Work Skin".
+
+   ALREADY HAVE A WORK SKIN ON THAT WORK?
+   A work can only use one. Open the skin you have, paste this file
+   under what's already there and save. Every class here starts with
+   "gx-", so it won't touch your other boxes.
+
+   WHAT'S IN HERE
+   1. The box          what every kind of box shares
+   2. Ranks            the colours both sites use
+   3. Items            name, rank, text, the eight stats
+   4. Quests           the board, and the COMPLETE stamp
+   5. Feats, tickets, curses, panels
+   6. Sealed boxes     the reader clicks to open the token
+   7. The five looks   Star card, Panel, Terminal, Bronze, Field issue
+
+   Every look sets its own background and text colour, so a box reads
+   the same on AO3's white pages and on the dark Reversi skin.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. THE BOX
+   ===================================================================== */
+.gx-box {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 35em;
+  margin: 1.6em auto;
+  padding: 1em 1.3em 1.1em;
+  overflow: hidden;
+  font-size: 1em;
+  line-height: 1.5;
+  text-align: left;
+}
+.gx-box p { margin: 0.7em 0 0; padding: 0; text-indent: 0; text-align: left; }
+.gx-box .gx-sep { display: none; }            /* dots that only show when the skin is off */
+
+/* the strip across the top */
+.gx-box .gx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1em;
+  margin: -1em -1.3em 1em;
+  padding: 0.45em 1.3em;
+  font-size: 1em;
+  letter-spacing: 0.06em;
+}
+.gx-box .gx-bar strong { font-weight: bold; }
+.gx-box .gx-stars { letter-spacing: 0.12em; }
+.gx-box .gx-clock { font-size: 0.85em; letter-spacing: 0.04em; }
+
+/* name on the left, rank badge on the right */
+.gx-box .gx-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; column-gap: 1em; margin: 0; }
+.gx-box .gx-id { flex: 1 1 9em; min-width: 0; margin-bottom: 0.2em; }
+.gx-box .gx-name { margin: 0; font-size: 1.4em; line-height: 1.2; font-weight: bold; }
+.gx-box .gx-kind { margin-top: 0.25em; font-size: 0.88em; }
+.gx-box .gx-text { margin-top: 0.9em; }
+.gx-box .gx-meta { margin-top: 0.8em; font-size: 0.84em; }
+.gx-box .gx-foot { margin-top: 1.1em; font-size: 0.84em; text-align: center; }
+
+
+/* =====================================================================
+   2. RANKS
+   Omni Gacha F to EX and Chaos Gacha Trash to Transcendent, in the
+   colours their own sites use.
+   ===================================================================== */
+.gx-box .gx-rank {
+  flex: none;
+  margin: 0;
+  min-width: 2.9em;
+  padding: 0.3em 0.55em 0.35em;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 1px 0 1px rgba(255, 255, 255, 0.3);
+  font-family: Arial, Helvetica, sans-serif;
+  text-shadow: none;
+}
+.gx-box .gx-rank strong { display: block; font-size: 1.55em; line-height: 1.1; font-weight: bold; }
+.gx-box .gx-rank span { display: block; font-size: 0.62em; letter-spacing: 0.14em; text-transform: uppercase; }
+.gx-box .gx-word strong { font-size: 0.95em; letter-spacing: 0.03em; }     /* Chaos: a word instead of a letter */
+.gx-box .gx-word span { font-size: 0.72em; letter-spacing: 0.06em; }
+
+.gx-box .gx-r-f   { background-color: #551f00; color: #ffffff; }
+.gx-box .gx-r-e   { background-color: #666666; color: #ffffff; }
+.gx-box .gx-r-d   { background-color: #00cdff; color: #06222b; }
+.gx-box .gx-r-c   { background-color: #7ed581; color: #0d2a0e; }
+.gx-box .gx-r-b   { background-color: #ff8f00; color: #2b1700; }
+.gx-box .gx-r-a   { background-color: #cd0000; color: #ffffff; }
+.gx-box .gx-r-s   { background-color: #f8bbd0; color: #4a0f24; }
+.gx-box .gx-r-ss  { background-color: #f06292; color: #2e0413; }
+.gx-box .gx-r-sss { background-color: #cd00cd; color: #ffffff; }
+.gx-box .gx-r-ex  { background-color: #ffeb3b; color: #332c00; }
+
+.gx-box .gx-c-trash        { background-color: #a39589; color: #1f1a15; }
+.gx-box .gx-c-common       { background-color: #9c7e5a; color: #170f04; }
+.gx-box .gx-c-uncommon     { background-color: #aed1d1; color: #10302f; }
+.gx-box .gx-c-rare         { background-color: #11d939; color: #032b0b; }
+.gx-box .gx-c-elite        { background-color: #1172d9; color: #ffffff; }
+.gx-box .gx-c-epic         { background-color: #6811d9; color: #ffffff; }
+.gx-box .gx-c-legendary    { background-color: #f7d40a; color: #332b00; }
+.gx-box .gx-c-mythical     { background-color: #fc61ff; color: #360037; }
+.gx-box .gx-c-divine       { background-color: #ff8c00; color: #2e1900; }
+.gx-box .gx-c-transcendent { background-color: #ff0000; color: #ffffff; }
+
+/* feat and ticket tiers */
+.gx-box .gx-t-bronze    { background-color: #b06a34; color: #ffffff; }
+.gx-box .gx-t-silver    { background-color: #c9ced6; color: #23272e; }
+.gx-box .gx-t-gold      { background-color: #e9b92b; color: #2f2300; }
+.gx-box .gx-t-platinum  { background-color: #b9dfe2; color: #12312f; }
+.gx-box .gx-t-diamond   { background-color: #62d0ff; color: #04293a; }
+.gx-box .gx-t-legendary { background-color: #f7d40a; color: #332b00; }
+.gx-box .gx-t-mythical  { background-color: #fc61ff; color: #360037; }
+.gx-box .gx-t-divine    { background-color: #ff8c00; color: #2e1900; }
+.gx-box .gx-t-star      { background-color: #f1c531; color: #33270a; }
+
+/* a small badge in running text */
+.gx-box .gx-chip {
+  display: inline-block;
+  padding: 0 0.45em;
+  border-radius: 3px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.86em;
+  font-weight: bold;
+  line-height: 1.5;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =====================================================================
+   3. ITEMS: THE EIGHT STATS
+   Four across on a computer, two across on a phone.
+   ===================================================================== */
+.gx-box .gx-stats { display: flex; flex-wrap: wrap; column-gap: 1.4em; margin-top: 0.9em; font-size: 0.86em; }
+.gx-box .gx-st {
+  flex: 1 1 7.1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.22em 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+.gx-box .gx-st strong {
+  min-width: 2.1em;
+  padding: 0 0.2em;
+  border-radius: 3px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.92em;
+  line-height: 1.5;
+  text-shadow: none;
+}
+.gx-box .gx-none { opacity: 0.5; }            /* an F: nothing there */
+
+
+/* =====================================================================
+   4. QUESTS
+   ===================================================================== */
+.gx-box .gx-quest { margin: 0; padding: 0.9em 0 0.95em; border-bottom: 1px dashed rgba(128, 128, 128, 0.6); }
+.gx-box .gx-qname { margin: 0; font-size: 1.1em; line-height: 1.3; font-weight: bold; }
+.gx-box .gx-tick { display: inline-block; width: 1.4em; font-weight: normal; }
+.gx-box .gx-qmeta { margin: 0.25em 0 0 1.55em; font-size: 0.84em; }
+.gx-box .gx-quest .gx-text { margin: 0.45em 0 0 1.3em; }
+.gx-box .gx-quest .gx-reward { margin: 0.45em 0 0 1.3em; }
+.gx-box .gx-q-done .gx-qname strong, .gx-box .gx-q-fail .gx-qname strong { text-decoration: line-through; }
+.gx-box .gx-q-done, .gx-box .gx-q-fail { opacity: 0.65; }
+
+.gx-box .gx-stamp {
+  flex: none;
+  margin: 0;
+  padding: 0.15em 0.6em;
+  border: 3px double #2f8f3a;
+  border-radius: 4px;
+  color: #2f8f3a;
+  font-family: Impact, "Arial Narrow", Arial, sans-serif;
+  font-size: 1.15em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+}
+.gx-box .gx-failed { border-color: #c62f24; color: #c62f24; }
+
+
+/* =====================================================================
+   5. FEATS, TICKETS, CURSES, PANELS
+   ===================================================================== */
+.gx-box .gx-lab { margin: 0 0 0.15em; font-size: 0.78em; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* the ticket a feat pays: a stub with a torn-off edge */
+.gx-box .gx-ticket {
+  display: table;
+  margin: 1em 0 0;
+  padding: 0.35em 1em 0.35em 0.9em;
+  border-left: 5px dotted rgba(0, 0, 0, 0.45);
+  border-radius: 0 4px 4px 0;
+  font-weight: bold;
+  text-shadow: none;
+}
+.gx-box .gx-note { margin-top: 0.8em; font-style: italic; }
+
+.gx-box .gx-line { margin-top: 0.35em; }
+.gx-box .gx-line:first-child { margin-top: 0; }
+.gx-box .gx-sub { margin-top: 1em; font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; }
+.gx-box .gx-off { opacity: 0.55; }            /* a greyed-out line */
+.gx-box .gx-btn { display: inline-block; padding: 0 0.6em; border: 1px solid; border-radius: 4px; font-size: 0.9em; font-weight: bold; letter-spacing: 0.06em; }
+.gx-box .gx-hr { width: 100%; margin: 0.9em 0 0; border: 0; border-top: 1px solid rgba(128, 128, 128, 0.5); height: 0; }
+
+
+/* =====================================================================
+   6. SEALED BOXES
+   The token sits closed until the reader clicks it. No scripts: it's a
+   plain <details> element. In a downloaded copy it opens by itself or
+   shows the line as text.
+   ===================================================================== */
+.gx-sealed { margin: 1.6em auto; max-width: 35em; padding: 0; text-align: center; }
+.gx-sealed .gx-box { margin: 0 auto; }
+.gx-sealed .gx-seal {
+  display: block;
+  list-style: none;
+  max-width: 17em;
+  margin: 0 auto;
+  padding: 0.8em 1em 0.9em;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.4;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+.gx-sealed .gx-seal::-webkit-details-marker { display: none; }
+.gx-sealed .gx-seal:hover { transform: scale(1.04); }
+.gx-sealed .gx-seal p { display: inline; margin: 0; padding: 0; }    /* in case AO3 wraps the words in a paragraph */
+.gx-sealed .gx-big { display: block; font-size: 1.9em; line-height: 1.2; letter-spacing: 0.08em; }
+.gx-sealed .gx-tap { display: block; font-size: 0.78em; letter-spacing: 0.1em; opacity: 0.8; }
+.gx-sealed[open] > .gx-seal { display: none; }
+
+
+/* =====================================================================
+   7. THE FIVE LOOKS
+   ===================================================================== */
+
+/* ---------- Star card: yellow card with the folds still in it ---------- */
+.gx-card {
+  background-color: #fbe9a6;
+  background-image:
+    linear-gradient(90deg, transparent 49.7%, rgba(122, 84, 0, 0.2) 50%, rgba(255, 255, 255, 0.45) 50.3%, transparent 51%),
+    linear-gradient(36deg, transparent 49.8%, rgba(122, 84, 0, 0.13) 50%, rgba(255, 255, 255, 0.28) 50.2%, transparent 50.8%),
+    linear-gradient(144deg, transparent 49.8%, rgba(122, 84, 0, 0.13) 50%, rgba(255, 255, 255, 0.28) 50.2%, transparent 50.8%),
+    linear-gradient(160deg, #fdf2c2 0%, #fae59a 55%, #f3d67a 100%);
+  border: 1px solid #c99a1a;
+  border-radius: 3px;
+  box-shadow: 0 2px 7px rgba(60, 42, 0, 0.35);
+  color: #33270a;
+  font-family: Rockwell, "American Typewriter", "Courier New", Courier, monospace;
+}
+.gx-card .gx-bar { background-color: #d9a514; color: #2a1f03; border-bottom: 1px solid #b4860c; }
+.gx-card .gx-kind, .gx-card .gx-qmeta, .gx-card .gx-meta, .gx-card .gx-foot, .gx-card .gx-lab, .gx-card .gx-sub { color: #6a5112; }
+.gx-sealed .gx-s-card { background-color: #f1c531; background-image: linear-gradient(150deg, #fbe48a, #e9b51c 60%, #cf960b); color: #3a2b04; border: 1px solid #a87a08; box-shadow: 0 2px 8px rgba(60, 42, 0, 0.45); font-family: Rockwell, "American Typewriter", "Courier New", Courier, monospace; }
+
+/* ---------- Panel: a window only he can see ---------- */
+.gx-hud {
+  background-color: #0c1a2c;
+  background-image: linear-gradient(180deg, #14304c 0%, #0c1a2c 45%, #091320 100%);
+  border: 1px solid #3f7fa8;
+  border-radius: 2px;
+  box-shadow: 0 0 14px rgba(84, 190, 240, 0.35), inset 0 0 26px rgba(84, 190, 240, 0.1);
+  color: #dceefa;
+  font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+}
+.gx-hud::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-top: 3px solid #7fd6ff; border-left: 3px solid #7fd6ff; }
+.gx-hud::after { content: ""; position: absolute; bottom: 0; right: 0; width: 16px; height: 16px; border-bottom: 3px solid #7fd6ff; border-right: 3px solid #7fd6ff; }
+.gx-hud .gx-bar { background-color: rgba(127, 214, 255, 0.13); color: #a9e3ff; border-bottom: 1px solid #2d5f80; font-size: 0.92em; }
+.gx-hud .gx-name { color: #ffffff; font-weight: 600; }
+.gx-hud .gx-kind, .gx-hud .gx-qmeta, .gx-hud .gx-meta, .gx-hud .gx-foot, .gx-hud .gx-lab, .gx-hud .gx-sub { color: #8dbcd6; }
+.gx-hud .gx-stamp { border-color: #74e08a; color: #74e08a; }
+.gx-hud .gx-failed { border-color: #ff8377; color: #ff8377; }
+.gx-sealed .gx-s-hud { background-color: #0c1a2c; color: #a9e3ff; border: 1px solid #7fd6ff; border-radius: 2px; box-shadow: 0 0 14px rgba(84, 190, 240, 0.5); font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+
+/* ---------- Terminal: green phosphor on black ---------- */
+.gx-term {
+  background-color: #070c08;
+  background-image: repeating-linear-gradient(180deg, rgba(61, 220, 132, 0.07) 0, rgba(61, 220, 132, 0.07) 1px, transparent 1px, transparent 4px);
+  border: 2px solid #35b56f;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(61, 220, 132, 0.4), inset 0 0 40px rgba(61, 220, 132, 0.1);
+  color: #4fe394;
+  font-family: "Courier New", Courier, monospace;
+}
+.gx-term .gx-bar { background-color: #35b56f; color: #04140a; letter-spacing: 0.14em; }
+.gx-term .gx-name { color: #c6ffde; text-shadow: 0 0 8px rgba(61, 220, 132, 0.75); }
+.gx-term .gx-kind, .gx-term .gx-qmeta, .gx-term .gx-meta, .gx-term .gx-foot, .gx-term .gx-lab, .gx-term .gx-sub { color: #43b877; }
+.gx-term .gx-line strong, .gx-term .gx-reward strong { color: #c6ffde; }
+.gx-term .gx-stamp { border-color: #4fe394; color: #4fe394; }
+.gx-term .gx-failed { border-color: #ff6f60; color: #ff6f60; }
+.gx-sealed .gx-s-term { background-color: #070c08; color: #4fe394; border: 2px solid #35b56f; box-shadow: 0 0 12px rgba(61, 220, 132, 0.5); font-family: "Courier New", Courier, monospace; }
+
+/* ---------- Bronze: an engraved plate with four rivets ---------- */
+.gx-bronze {
+  background-color: #dba76d;
+  background-image:
+    radial-gradient(circle at left 9px top 9px, #f9dcb4 0, #8a5626 2px, #5f3814 4px, transparent 5px),
+    radial-gradient(circle at right 9px top 9px, #f9dcb4 0, #8a5626 2px, #5f3814 4px, transparent 5px),
+    radial-gradient(circle at left 9px bottom 9px, #f9dcb4 0, #8a5626 2px, #5f3814 4px, transparent 5px),
+    radial-gradient(circle at right 9px bottom 9px, #f9dcb4 0, #8a5626 2px, #5f3814 4px, transparent 5px),
+    linear-gradient(128deg, #e9bd88 0%, #d49c5f 34%, #efc896 52%, #cf9558 74%, #e2b07a 100%);
+  border: 2px solid #7d4b1f;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(58, 30, 6, 0.5), inset 0 0 0 1px rgba(255, 234, 204, 0.65);
+  color: #2a1605;
+  font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+}
+.gx-bronze .gx-bar { background-color: #6d401a; background-image: linear-gradient(180deg, #7f4d22, #5b3414); color: #ffe4bf; font-variant: small-caps; letter-spacing: 0.12em; }
+.gx-bronze .gx-name { text-shadow: 0 1px 0 rgba(255, 238, 214, 0.75); }
+.gx-bronze .gx-kind, .gx-bronze .gx-qmeta, .gx-bronze .gx-meta, .gx-bronze .gx-foot, .gx-bronze .gx-lab, .gx-bronze .gx-sub { color: #4d2c0f; }
+.gx-bronze .gx-stamp { border-color: #17541f; color: #17541f; }
+.gx-bronze .gx-failed { border-color: #8c140c; color: #8c140c; }
+.gx-sealed .gx-s-bronze { background-color: #c98d4f; background-image: linear-gradient(128deg, #e9bd88, #b87a3e 60%, #8f5a29); color: #2a1605; border: 2px solid #7d4b1f; box-shadow: 0 2px 8px rgba(58, 30, 6, 0.55); font-family: Georgia, "Palatino Linotype", "Times New Roman", serif; }
+
+/* ---------- Field issue: an Army form, stencilled ---------- */
+.gx-field {
+  background-color: #e6e0c6;
+  background-image: linear-gradient(165deg, #ece7d0 0%, #e2dbbd 70%, #d9d1ae 100%);
+  border: 3px solid #4a5320;
+  border-radius: 0;
+  box-shadow: 0 2px 6px rgba(20, 24, 8, 0.45);
+  color: #1e2110;
+  font-family: "Courier New", Courier, monospace;
+}
+.gx-field .gx-bar { background-color: #4a5320; color: #efe9cd; font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.gx-field .gx-name { font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; font-weight: normal; font-size: 1.6em; letter-spacing: 0.04em; text-transform: uppercase; }
+.gx-field .gx-kind, .gx-field .gx-qmeta, .gx-field .gx-meta, .gx-field .gx-foot, .gx-field .gx-lab, .gx-field .gx-sub { color: #4a5320; }
+.gx-field .gx-rank { border-radius: 0; }
+.gx-sealed .gx-s-field { background-color: #4a5320; color: #efe9cd; border: 3px solid #2f3514; border-radius: 0; box-shadow: 0 2px 6px rgba(20, 24, 8, 0.55); font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; }
+
+/* ---------- Curses: any look, in trouble ---------- */
+.gx-cursed { border-color: #b3201a; box-shadow: 0 0 14px rgba(200, 30, 20, 0.6); }
+.gx-cursed .gx-bar { background-color: #8f1712; background-image: none; color: #ffe1dc; border-bottom-color: #5d0d09; }
+.gx-cursed .gx-curse-lv { background-color: #8f1712; color: #ffffff; }
+.gx-cursed::before { border-color: #ff5b4d; }
+.gx-cursed::after { border-color: #ff5b4d; }
+
+/* ---------- The glow on a good pull: A and up, Elite and up ---------- */
+.gx-l-a, .gx-l-transcendent { box-shadow: 0 0 5px #cd0000, 0 0 20px #ff4a3d; }
+.gx-l-s, .gx-l-ss { box-shadow: 0 0 5px #f06292, 0 0 22px #f8a5c2; }
+.gx-l-sss, .gx-l-mythical { box-shadow: 0 0 6px #cd00cd, 0 0 26px #fc61ff; }
+.gx-l-ex, .gx-l-legendary { box-shadow: 0 0 7px #e0b400, 0 0 30px #ffeb3b; }
+.gx-l-elite { box-shadow: 0 0 5px #1172d9, 0 0 18px #5ba6f5; }
+.gx-l-epic { box-shadow: 0 0 5px #6811d9, 0 0 20px #a263ff; }
+.gx-l-divine { box-shadow: 0 0 6px #ff8c00, 0 0 28px #ffb557; }
+</script>
+
+<div class="page">
+  <header class="top">
+    <div>
+      <h1><span>Gacha boxes</span> for AO3</h1>
+      <p class="top-sub">Turn Omni Gacha and Chaos Gacha boxes into cards, quest boards and panels for your chapter. Paste the plain box you already wrote, or fill one in.</p>
+    </div>
+    <div class="top-actions"><button type="button" class="btn-ghost" id="example-btn">Load the example</button><button type="button" class="btn-ghost danger" id="clear-btn">Clear</button></div>
+  </header>
+  <section class="panel">
+    <h2><span class="step-no">1</span> Install the Work Skin (once per work)</h2>
+    <ol>
+      <li>On AO3, go to <b>Dashboard → Skins → My Work Skins → Create Work Skin</b>.</li>
+      <li>Give it any title, paste the Work Skin into the <b>CSS</b> box, and submit.</li>
+      <li>On your fic's <b>Edit</b> page, pick it under <b>Select Work Skin</b> and post.</li>
+    </ol>
+    <p class="hint" style="margin-bottom:10px">A work can only use <b>one</b> skin. If yours already has one, open that skin and paste this under what's there.</p>
+    <div class="bar"><button type="button" class="btn" id="copy-skin">Copy the Work Skin</button><span class="status" id="skin-status" aria-live="polite"></span></div>
+    <details><summary>Show the Work Skin code</summary><textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea></details>
+  </section>
+  <div class="work">
+    <section class="panel ed">
+      <h2><span class="step-no">2</span> Make the boxes</h2>
+      <div class="field">
+        <label for="paste-in">Paste boxes from your chapter</label>
+        <textarea class="paste" id="paste-in" spellcheck="false" placeholder="[Cero]&#10;|Ability, B Rank|&#10;Allows the user to condense their energy…&#10;&#10;A single box, a whole chapter, omni_roll.py's output, or code copied from this page all work."></textarea>
+      </div>
+      <div class="bar" style="margin-top:8px"><button type="button" class="btn" id="paste-btn">Turn into boxes</button><label class="check"><input type="checkbox" id="paste-add"> Keep the ones below</label><span class="hint" id="paste-status" aria-live="polite"></span></div>
+      <div class="items" id="items"></div>
+      <div class="bar">
+        <button type="button" class="btn-small" data-add="item">+ Item or pull</button><button type="button" class="btn-small" data-add="feat">+ Feat or deed</button><button type="button" class="btn-small" data-add="board">+ Quest board</button>
+        <button type="button" class="btn-small" data-add="done">+ Quest finished</button><button type="button" class="btn-small" data-add="panel">+ Panel</button><button type="button" class="btn-small" data-add="curse">+ Curse</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Write <code>*italics*</code> and <code>**bold**</code> with stars. An empty line starts a new paragraph.</p>
+    </section>
+    <div class="col-right">
+      <section class="panel">
+        <h2>Look</h2>
+        <div class="seg" id="looks" role="group" aria-label="Look" style="flex-wrap:wrap"></div>
+      </section>
+      <section class="panel">
+        <h2>Preview</h2>
+        <div class="bar">
+          <div class="seg" role="group" aria-label="Page colour"><button type="button" data-pv="reversi:off" aria-pressed="true">White page</button><button type="button" data-pv="reversi:on" aria-pressed="false">Reversi (dark)</button></div>
+          <div class="seg" role="group" aria-label="Width"><button type="button" data-pv="phone:off" aria-pressed="true">Computer</button><button type="button" data-pv="phone:on" aria-pressed="false">Phone</button></div>
+          <div class="seg" role="group" aria-label="Work Skin"><button type="button" data-pv="skin:on" aria-pressed="true">Skin on</button><button type="button" data-pv="skin:off" aria-pressed="false">Skin off</button></div>
+        </div>
+        <div class="pv-scroll"><div class="pv-page" id="pv-page"><div id="workskin" class="userstuff" lang="en"></div></div></div>
+        <p class="hint" style="margin-top:8px">"Skin off" is what readers get in downloads, or with <i>Hide Creator's Style</i> on.</p>
+      </section>
+      <section class="panel">
+        <h2><span class="step-no">3</span> Copy into your chapter</h2>
+        <ol><li>In your chapter's editor on AO3, switch to <b>HTML</b> (not Rich Text).</li><li>Paste the code where the box goes. Boxes from different scenes each have their own <b>Copy this box</b> button.</li></ol>
+        <div class="bar"><button type="button" class="btn" id="copy-code">Copy all the boxes</button><span class="status" id="code-status" aria-live="polite"></span></div>
+        <textarea class="code" id="code-out" readonly spellcheck="false" aria-label="Code for AO3"></textarea>
+        <p class="hint" style="margin-top:10px">To edit a box later, copy its code out of your chapter and paste it in step 2. Your boxes are also saved in this browser as you work.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  /* *italics* and **bold**; a single line break inside a paragraph stays a line break */
+  function fmt(s) {
+    return esc(String(s == null ? "" : s).trim())
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?![*\w])/g, "$1<em>$2</em>")
+      .replace(/[ \t]*\n[ \t]*/g, "<br />");
+  }
+  function paras(s) { return String(s == null ? "" : s).replace(/\r/g, "").split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean); }
+  /* HTML back to what you'd type */
+  function unfmt(node) {
+    if (!node) return "";
+    var c = node.cloneNode(true);
+    c.querySelectorAll(".gx-sep, .np-sep").forEach(function (n) { n.remove(); });
+    c.querySelectorAll("br").forEach(function (n) { n.replaceWith("\u0001"); });
+    c.querySelectorAll("em, i").forEach(function (n) { n.replaceWith("*" + n.textContent + "*"); });
+    c.querySelectorAll("strong, b").forEach(function (n) { n.replaceWith("**" + n.textContent + "**"); });
+    return c.textContent.replace(/\s+/g, " ").replace(/\s*\u0001\s*/g, "\n").trim();
+  }
+  function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(label) + "</option>"; }
+  function flash(el, msg) { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ""; }, 2600); }
+  function copy(text, status) {
+    var fallback = function () {
+      var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      t.remove(); flash(status, ok ? "Copied." : "Couldn't copy. Open the code below and copy it by hand.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { flash(status, "Copied."); }, fallback);
+    else fallback();
+  }
+  /* The preview uses the real Work Skin, with "#workskin" put in front of every rule the way AO3 does it */
+  function scope(css) {
+    return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/([^{}]+)\{/g, function (m, sels) {
+      return sels.split(",").map(function (x) { return "#workskin " + x.trim(); }).join(", ") + " {";
+    });
+  }
+  var RAW_SKIN = $("#skin-css").textContent.trim() + "\n";
+  var skinStyle = document.createElement("style");
+  skinStyle.textContent = scope(RAW_SKIN);
+  document.head.appendChild(skinStyle);
+  $("#skin-out").value = RAW_SKIN;
+  $("#copy-skin").addEventListener("click", function () { copy(RAW_SKIN, $("#skin-status")); });
+  /* preview switches: page colour, width, skin on or off */
+  document.querySelectorAll("[data-pv]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var kv = b.dataset.pv.split(":"), page = $("#pv-page");
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      if (kv[0] === "skin") skinStyle.disabled = kv[1] === "off"; else page.classList.toggle(kv[0], kv[1] === "on");
+    });
+  });
+
+  /* ---------- The two systems ---------- */
+  var OMNI = ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS", "EX"];
+  var POINTS = { F: 0, E: 1, D: 5, C: 10, B: 50, A: 100, S: 500, SS: 1000, SSS: 5000, EX: 10000 };
+  var CHAOS = ["Trash", "Common", "Uncommon", "Rare", "Elite", "Epic", "Legendary", "Mythical", "Divine", "Transcendent"];
+  var TIERS = ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legendary", "Mythical", "Divine"];
+  var STATS = ["Magic", "Memetic", "Might", "Mind", "Motion", "Moxie", "Mutation", "Myth"];
+  var OMNI_CATS = ["Ability", "Arsenal", "Consumable", "Familiar", "Farmable", "Novelty", "Passive", "Race", "Skill", "Vehicle", "Wearable", "World"];
+  var CHAOS_CATS = ["Ability", "Trait", "Skill", "Item", "Familiar"];
+  var TOKENS = ["1", "2", "3", "4", "5", "6", "7", "EX", "Random"];
+  function cap(w) { w = String(w || ""); return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+  function inList(list, w) { w = String(w || "").toLowerCase(); return list.filter(function (x) { return x.toLowerCase() === w; })[0] || ""; }
+  function rankClass(r) { return inList(OMNI, r) ? "gx-r-" + r.toLowerCase() : inList(CHAOS, r) ? "gx-c-" + r.toLowerCase() : ""; }
+  function tierOf(s) { var m = String(s || "").match(new RegExp("\\b(" + TIERS.join("|") + ")\\b", "i")); return m ? cap(m[1]) : ""; }
+
+  function blank(type) {
+    if (type === "item") return { type: type, token: "", bar: "", name: "", rank: "", num: "", cat: "", series: "", text: "", stats: {}, total: "", meta: "", sealed: false, sealText: "" };
+    if (type === "board") return { type: type, title: "Challenge Dailies", clock: "", foot: "", quests: [blankQuest()] };
+    if (type === "done") return { type: type, name: "", word: "Complete", reward: "" };
+    if (type === "feat") return { type: type, bar: "Chaos Gacha", lab: "Feat achieved", name: "", tier: "", reward: "", note: "" };
+    if (type === "curse") return { type: type, bar: "Curse", name: "", level: "", series: "", text: "", resolve: "", reward: "" };
+    return { type: "panel", bar: "", text: "" };
+  }
+  function blankQuest() { return { name: "", series: "", rank: "", time: "", text: "", reward: "", state: "open" }; }
+  function make(type, o) { return Object.assign(blank(type), o); }
+
+  /* ---------- Reading a box out of a chapter ----------
+     Knows the plain-text boxes from the chapters (Pirate's token cards and quest board,
+     RWBY's item cards, the Bronze panels, Director's Cut's quoted boxes), and what
+     omni_roll.py prints. Anything else in a code block becomes a plain panel. */
+  var STAT_RE = new RegExp("\\b(" + STATS.join("|") + ")\\s+(EX|S{1,3}|[A-F])\\b", "g");
+  var SHORT = { Mag: "Magic", Mem: "Memetic", Mig: "Might", Min: "Mind", Mot: "Motion", Mox: "Moxie", Mut: "Mutation", Myt: "Myth" };
+  var META_RE = /^(Growth|Return|Gift|Giftable|Restock(?: Timer)?|Gender|Duration|Uses|Cooldown|Trust)\b/i;
+  /* "**Name** *(Rare Ability)* · *Series*" or "**Name** · *Rare Ability*" */
+  var WOH_ITEM = new RegExp("^\\*\\*([^*]+)\\*\\*\\s*(?:·\\s*)?[*_]\\(?((?:" + CHAOS.join("|") + ")[^)*_]*)\\)?[*_](?:\\s*·\\s*[*_]([^*_]+)[*_])?\\s*$", "i");
+
+  function joinLines(ls) { return paras(ls.map(function (l) { return l.trim(); }).join("\n")).map(function (p) { return p.replace(/\s*\n\s*/g, " "); }).join("\n\n"); }
+  function plain(s) { return String(s).replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|[^\w*])[*_](?!\s)([^*_]+?)[*_](?!\w)/g, "$1$2").replace(/\\([*_\[\]])/g, "$1").trim(); }
+  function unstar(s) { s = s.trim(); var m = s.match(/^([*_])(?![*_])([\s\S]*[^*_])\1$/); return m ? m[2].replace(/(^|\s)_(.+?)_(?=\W|$)/g, "$1*$2*") : s; }
+
+  function readKind(s, b) {          /* "Ability, B Rank" or "Uncommon Item 2.3" */
+    var m = s.match(/^(.*?),?\s*\b(EX|S{1,3}|[A-F])\s+Rank$/i);
+    if (m) { b.cat = m[1].trim(); b.rank = m[2].toUpperCase(); return; }
+    var w = s.trim().split(/\s+/), r = inList(CHAOS, w[0]);
+    if (r) { b.rank = r; w.shift(); }
+    b.cat = w.filter(function (x) { if (/^\(?\d+(\.\d+)?\)?$/.test(x)) { b.num = x.replace(/[()]/g, ""); return false; } return true; }).join(" ");
+  }
+  /* everything under the name and rank: text, then Series, stats, total and the small print */
+  function readBody(lines, b) {
+    var text = [], meta = [], tail = false;
+    lines.forEach(function (l) {
+      var t = l.trim(), m;
+      if ((m = t.match(/^(?:Series|Source):\s*(.+)$/i))) { b.series = m[1]; tail = true; return; }
+      var st = t.match(STAT_RE);
+      if (st && t.replace(STAT_RE, "").trim() === "") {
+        st.forEach(function (x) { var p = x.split(/\s+/); b.stats[p[0]] = p[1]; }); tail = true; return;
+      }
+      if ((m = t.match(/^Total:\s*([\d,]+)\s*points?/i))) { b.total = m[1].replace(/,/g, ""); tail = true; return; }
+      if (tail && t) { t.split(/\s+·\s+/).forEach(function (x) { meta.push(x); }); return; }
+      if (META_RE.test(t) && /:/.test(t) && t.length < 60) { meta.push(t); return; }
+      text.push(l);
+    });
+    b.text = joinLines(text); b.meta = meta.join("\n");
+    if (b.total && Number(b.total) === sumStats(b.stats)) b.total = "";
+    return b;
+  }
+  function sumStats(st) { return STATS.reduce(function (n, s) { return n + (POINTS[st[s]] || 0); }, 0); }
+
+  function splitAt(lines, isStart) {
+    var out = [], cur = null;
+    lines.forEach(function (l, i) { if (isStart(l, i)) { cur = []; out.push(cur); } if (cur) cur.push(l); });
+    return out;
+  }
+
+  function readBoard(lines) {
+    var b = blank("board"), m = lines[0].match(/^\s*(.+?)(?:\s{2,}(\S.*))?$/) || ["", "", ""];
+    b.title = m[1].trim() === m[1].trim().toUpperCase() ? m[1].trim().toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : m[1].trim();
+    b.clock = (m[2] || "").trim(); b.quests = [];
+    var foot = [], q = null, where = "";
+    var tail = /^(?:(.*?)\s·\s)?(EX|S{1,3}|[A-F])\s·\s(\S.*)$/;
+    lines.slice(1).forEach(function (l) {
+      var t = l.trim(), h = l.match(/^\s*\[(.?)\]\s+(.+)$/), mm;
+      if (h) {
+        q = blankQuest(); b.quests.push(q); where = "text"; q._t = [];
+        q.state = /x|✓/i.test(h[1]) ? "done" : /[-!✗]/.test(h[1]) ? "fail" : "open";
+        var parts = h[2].match(/^(.*?)(?:\s{2,}(\S.*))?$/);
+        q.name = parts[1].trim();
+        if (parts[2] && (mm = parts[2].match(tail))) { q.series = mm[1] || ""; q.rank = mm[2]; q.time = mm[3]; }
+      } else if (!t) { where = where === "reward" ? "end" : where; }
+      else if (q && /^\s{2,}/.test(l) && where !== "end") {
+        if (!q.rank && !q._t.length && (mm = t.match(tail))) { q.series = mm[1] || ""; q.rank = mm[2]; q.time = mm[3]; return; }
+        if ((mm = t.match(/^Reward:\s*(.*)$/i))) { where = "reward"; q.reward = mm[1]; return; }
+        if (where === "reward") q.reward += " " + t; else q._t.push(t);
+      } else foot.push(t);
+    });
+    b.quests.forEach(function (x) { x.text = x._t.join(" "); delete x._t; });
+    b.foot = foot.join(" ");
+    return b;
+  }
+
+  function readRoll(lines) {         /* what omni_roll.py prints */
+    var m, b, body = lines.slice(1).map(function (l) { return l.trim(); }).filter(Boolean);
+    if ((m = lines[0].match(/^\[Quest\]\s*(.+?)\s{2,}\((.*?)\)\s*\|\s*Rank (\w+)\s*\|\s*(.+)$/))) {
+      var q = blankQuest(); q.name = m[1]; q.series = /^generic$/i.test(m[2]) ? "" : m[2]; q.rank = m[3]; q.time = m[4];
+      body.forEach(function (l) { var r = l.match(/^Reward:\s*(.*)$/); if (r) q.reward = r[1]; else q.text = (q.text + " " + l).trim(); });
+      if (/^(FAILED|COMPLETE)/i.test(q.time)) { q.state = /^f/i.test(q.time) ? "fail" : "done"; q.time = cap(q.time); }
+      return make("board", { quests: [q], _roll: true });
+    }
+    if ((m = lines[0].match(/^\[Curse\]\s*(.+?)\s{2,}(.+?)\s*\|\s*Target (.+?)\s*\|\s*Affects (.+?)\s*\|\s*Reward (.+)$/))) {
+      b = make("curse", { name: m[1], level: m[2], series: "Target: " + m[3] + " · Affects: " + m[4], reward: m[5] });
+      body.forEach(function (l) { var r = l.match(/^Resolution:\s*(.*)$/); if (r) b.resolve = r[1]; else b.text = (b.text + " " + l).trim(); });
+      return b;
+    }
+    if ((m = lines[0].match(/^\[Curse\]\s*(.+?)\s*\|\s*(.+)$/))) {
+      b = make("curse", { name: m[1], level: m[2] });
+      body.forEach(function (l) { var r; if ((r = l.match(/^Resolution:\s*(.*)$/))) b.resolve = r[1]; else if ((r = l.match(/^(?:Paid|Reward):\s*(.*)$/))) b.reward = r[1]; else b.text = (b.text + " " + l).trim(); });
+      return b;
+    }
+    m = lines[0].match(/^\[(.+?)\]\s*(.+?)\s{2,}\((.*)\)\s{2,}(\w+)\s*\|\s*Rank (\w+)\s*\((\d+) pts\)$/);
+    if (!m) return null;
+    b = make("item", { name: m[2], series: m[3], cat: m[4], rank: m[5], total: m[6] });
+    var tk = m[1].match(/^(\w+)(?:-Star)?$/i);
+    if (tk) b.token = inList(TOKENS, tk[1]);
+    STATS.forEach(function (s) { b.stats[s] = "F"; });
+    if (body[0]) body.shift().replace(/\b(Mag|Mem|Mig|Min|Mot|Mox|Mut|Myt)\s+(EX|S{1,3}|[A-F])\b/g, function (x, k, v) { b.stats[SHORT[k]] = v; return ""; });
+    if (body.length > 1 && (/\|/.test(body[0]) || META_RE.test(body[0]))) {
+      b.meta = body.shift().split(/\s*\|\s*/).map(function (x) { return /^Giftable$/i.test(x) ? "Gift: Yes" : x.replace(/^(Growth|Return|Restock)\s+/, "$1: "); }).join("\n");
+    }
+    b.text = body.join(" ");
+    if (Number(b.total) === sumStats(b.stats)) b.total = "";
+    return b;
+  }
+
+  /* one code block or quoted block; strict = only answer if it's clearly a gacha box */
+  function readBlock(src, strict) {
+    var lines = src.replace(/\t/g, "    ").split("\n").map(function (l) { return l.replace(/\s+$/, ""); });
+    while (lines.length && !lines[0].trim()) lines.shift();
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    if (!lines.length) return [];
+    var first = lines[0].trim(), m;
+
+    if (lines.some(function (l) { return /^\[[^\]]+\].*\|\s*(Rank|Target) |^\[Curse\].*\|/.test(l); })) {
+      var rolls = splitAt(lines, function (l) { return /^\[[^\]]+\].*\|\s*(Rank|Target) |^\[Curse\].*\|/.test(l); }).map(readRoll).filter(Boolean), board = null;
+      return rolls.filter(function (b) {          /* three quests in a row are one board */
+        if (!b._roll) return true;
+        delete b._roll;
+        if (board) { board.quests = board.quests.concat(b.quests); return false; }
+        board = b; return true;
+      });
+    }
+    var isName = function (l, i) { return /^\s*\[.+\]\s*$/.test(l) && /^\s*\|.+\|\s*$/.test(lines[i + 1] || ""); };
+    if (lines.some(isName)) {
+      return splitAt(lines, isName).map(function (ls) {
+        var b = blank("item"); b.name = ls[0].trim().slice(1, -1); readKind(ls[1].trim().slice(1, -1), b);
+        return readBody(ls.slice(2), b);
+      });
+    }
+    if (/^TOKEN:/i.test(first) || lines.some(function (l) { return /^RESULT:/i.test(l); })) {
+      var t = blank("item"), rest = [];
+      lines.forEach(function (l) {
+        var x;
+        if ((x = l.match(/^TOKEN:\s*(\w+)/i))) t.token = inList(TOKENS, x[1]);
+        else if ((x = l.match(/^RESULT:\s*(.+)$/i))) t.name = x[1];
+        else if ((x = l.match(/^Rank\s*\/\s*Category:\s*(\w+)\s*\/\s*(.+)$/i))) { t.rank = x[1]; t.cat = x[2]; }
+        else if ((x = l.match(/^Source:\s*(.+)$/i))) t.series = x[1];
+        else rest.push(l);
+      });
+      var src2 = t.series; readBody(rest, t); t.series = src2 || t.series;
+      return [t];
+    }
+    if (lines.some(function (l) { return /^\s*\[.?\]\s+\S.*/.test(l) && !/^\s*\[\d\]/.test(l); })) {
+      if (/^\[.?\]/.test(first)) { var bd = readBoard([""].concat(lines)); bd.title = "Challenge Dailies"; return [bd]; }
+      return [readBoard(lines)];
+    }
+    if ((m = first.match(/^(.+?)\s{2,}(COMPLETE|COMPLETED|FAILED)$/i))) {
+      return [make("done", { name: m[1], word: /^f/i.test(m[2]) ? "Failed" : "Complete", reward: lines.slice(1).map(function (l) { return l.trim(); }).join(" ").replace(/^Reward:\s*/i, "").trim() })];
+    }
+    if (lines.some(function (l) { return /^(FEAT|DEED):/i.test(l.trim()); })) {
+      var f = blank("feat"), note = [];
+      if (/^DEED:/im.test(src)) { f.bar = ""; f.lab = "Deed"; }
+      lines.forEach(function (l) {
+        var x; l = l.trim();
+        if ((x = l.match(/^(?:FEAT|DEED):\s*(.+)$/i))) f.name = x[1];
+        else if ((x = l.match(/^Tier:\s*(.+)$/i))) f.tier = tierOf(x[1]) || x[1];
+        else if ((x = l.match(/^Reward:\s*(.+)$/i))) f.reward = x[1];
+        else if (l) note.push(l);
+      });
+      f.note = note.join("\n");
+      return [f];
+    }
+
+    /* Director's Cut: quoted Markdown. A block can hold several things one after another. */
+    var out = [], cur = null, panel = [];
+    var flush = function () {
+      var ls = panel; panel = [];
+      while (ls.length && !ls[0].trim()) ls.shift();
+      while (ls.length && !ls[ls.length - 1].trim()) ls.pop();
+      if (!ls.length) return;
+      var p = blank("panel"), h = plain(ls[0]);
+      if (/^\*\*[^*]+\*\*$/.test(ls[0].trim()) && !/^\*\*\[/.test(ls[0].trim()) || /^[A-Z][A-Z ]+(:?\s*\d+\s*\/\s*\d+)?$/.test(h)) { p.bar = h; ls.shift(); }
+      p.text = ls.map(function (l) { return plain(l).replace(/\s{2,}/g, " "); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+      if (p.bar || p.text) out.push(p);
+    };
+    var hit = false;
+    lines.forEach(function (l) {
+      var x, s = l.trim();
+      if ((x = s.match(WOH_ITEM))) {
+        flush(); hit = true;
+        cur = make("item", { name: x[1], series: x[3] || "" }); readKind(x[2], cur); cur._t = []; out.push(cur);
+      } else if ((x = s.match(/^\*\*Feat Achieved!?\*\*\s*(.*)$/i))) {
+        flush(); hit = true;
+        cur = make("feat", { name: plain(x[1]), tier: "" }); out.push(cur);
+      } else if (cur && cur.type === "feat" && (x = s.match(/^\+\s*(\d.*)$/))) { cur.reward = cur.reward ? cur.reward + "\n" + plain(x[1]) : plain(x[1]); }
+      else if (cur && cur.type === "feat" && s === "") { /* a gap between the feat and its ticket */ }
+      else if (cur && cur.type === "feat" && /^[*_][^*_].*[*_]$/.test(s) && !cur.note) cur.note = plain(s).replace(/^\((.*)\)$/, "$1");
+      else if (cur && cur.type === "item" && (s === "" || /^[*_>]/.test(s) && !/^\*\*/.test(s))) cur._t.push(unstar(s));
+      else { cur = null; panel.push(l); }
+    });
+    flush();
+    out.forEach(function (b) { if (b._t) { b.text = paras(b._t.join("\n")).join("\n\n"); delete b._t; } });
+    if (strict && !hit && !/gacha|\btickets?\b|ability slot|\[(PULL|SPIN|SWAP|FUSE|DISMANTLE|CONFIRM)\]|salvage/i.test(src)) return [];
+    return out;
+  }
+
+  /* a pasted box, several boxes, or a whole chapter */
+  function readText(src) {
+    src = String(src).replace(/\r\n?/g, "\n");
+    var lines = src.split("\n"), blocks = [], fence = null, quote = null, sawMark = false;
+    var endQuote = function () { if (quote) { if (!/^\s*\[!/.test(quote[0])) blocks.push([quote.join("\n"), true]); quote = null; } };
+    lines.forEach(function (l) {
+      var f = l.match(/^\s*```\s*(\w*)/);
+      if (f) {
+        endQuote(); sawMark = true;
+        if (fence) { if (!fence.skip) blocks.push([fence.ls.join("\n"), false]); fence = null; } else fence = { ls: [], skip: /^(base|dataview|css|html|js)$/i.test(f[1]) };
+        return;
+      }
+      if (fence) { fence.ls.push(l); return; }
+      var q = l.match(/^>\s?(.*)$/);
+      if (q) { sawMark = true; (quote = quote || []).push(q[1]); } else endQuote();
+    });
+    if (fence && !fence.skip) blocks.push([fence.ls.join("\n"), false]);
+    endQuote();
+    if (!sawMark) blocks = [[src, false]];
+    return blocks.reduce(function (a, b) { return a.concat(readBlock(b[0], b[1])); }, []);
+  }
+
+  /* ---------- HTML for AO3 ----------
+     Every line of text sits in its own <p> with no loose line breaks inside, because AO3 turns
+     those into <br>. Without the skin it still reads as plain lines in the right order. */
+  var SEP = '<span class="gx-sep"> · </span>';
+  function tokenName(t) { return !t ? "" : t === "Random" ? "Random Token" : t + "-Star Token"; }
+  function stars(t) { return /^\d$/.test(t) ? new Array(Number(t) + 1).join("★") : t === "EX" ? "✦ EX ✦" : "✦"; }
+  function pText(s, cls) { return paras(s).map(function (p) { return '<p class="' + (cls || "gx-text") + '">' + fmt(p) + "</p>"; }); }
+  function chip(r, label) { return '<span class="gx-chip ' + rankClass(r) + '">' + esc(label || r) + "</span>"; }
+  function ticketHTML(r) {
+    return paras(String(r).replace(/\n/g, "\n\n")).map(function (x) { var t = tierOf(x) || (/\bstar\b/i.test(x) ? "Star" : "Bronze"); return '<p class="gx-ticket gx-t-' + t.toLowerCase() + '">' + fmt(x) + "</p>"; });
+  }
+  function badge(b) {
+    if (!b.rank) return "";
+    var omni = !!inList(OMNI, b.rank);
+    return '<p class="gx-rank ' + (omni ? "" : "gx-word ") + rankClass(b.rank) + '"><strong>' + esc(b.rank) + "</strong>" + (omni ? " <span>Rank</span>" : b.num ? " <span>" + esc(b.num) + "</span>" : "") + "</p>";
+  }
+  function topRow(name, kind, right) {
+    return '<div class="gx-top"><div class="gx-id"><p class="gx-name">' + fmt(name) + "</p>" + (kind ? '<p class="gx-kind">' + kind + "</p>" : "") + "</div>" + (right || "") + "</div>";
+  }
+  function panelLine(l) {
+    var off = /^~/.test(l); if (off) l = l.slice(1).trim();
+    if (/^-{3,}$/.test(l)) return '<hr class="gx-hr" />';
+    if (/^#\s+/.test(l)) return '<p class="gx-sub">' + fmt(l.replace(/^#\s+/, "")) + "</p>";
+    var h = fmt(l)
+      .replace(/\[([A-Z][A-Z !?']+)\]/g, '<span class="gx-btn">$1</span>')
+      .replace(new RegExp("\\((" + CHAOS.join("|") + ")((?: [A-Z][a-z]+)?(?: [\\d.]+)?)\\)", "g"), function (m, r, c) { return '<span class="gx-chip gx-c-' + r.toLowerCase() + '">' + r + (c || "") + "</span>"; })
+      .replace(/\((EX|S{1,3}|[A-F]) Rank\)/g, function (m, r) { return '<span class="gx-chip gx-r-' + r.toLowerCase() + '">' + r + " Rank</span>"; })
+      .replace(/^([A-Z][\w' ]{0,28}:)(?= )/, "<strong>$1</strong>");
+    return '<p class="gx-line' + (off ? " gx-off" : "") + '">' + h + "</p>";
+  }
+
+  function boxHTML(b, look) {
+    var out = [], cls = "gx-box gx-" + b.type + " gx-" + look, bar = "";
+    var barHTML = function (l, r) { return '<p class="gx-bar"><strong>' + fmt(l) + "</strong>" + (r ? SEP + '<span class="gx-clock">' + fmt(r) + "</span>" : "") + "</p>"; };
+    if (b.type === "item") {
+      if (b.token) bar = '<p class="gx-bar"><strong>' + tokenName(b.token) + '</strong> <span class="gx-stars">' + stars(b.token) + "</span></p>";
+      else if (b.bar.trim()) bar = barHTML(b.bar);
+      if (bar) out.push(bar);
+      var lit = { A: 1, S: 1, SS: 1, SSS: 1, EX: 1, Elite: 1, Epic: 1, Legendary: 1, Mythical: 1, Divine: 1, Transcendent: 1 };
+      if (lit[b.rank]) cls += " gx-l-" + b.rank.toLowerCase();
+      var kind = [b.cat && esc(b.cat), b.series && "<em>" + esc(b.series) + "</em>"].filter(Boolean).join(" · ");
+      out.push(topRow(b.name || "Unnamed", kind, badge(b)));
+      out = out.concat(pText(b.text));
+      var has = STATS.some(function (s) { return b.stats[s]; });
+      if (has) out.push('<p class="gx-stats">' + STATS.map(function (s) {
+        var v = b.stats[s] || "F";
+        return '<span class="gx-st' + (v === "F" ? " gx-none" : "") + '">' + s + ' <strong class="gx-r-' + v.toLowerCase() + '">' + v + "</strong></span>";
+      }).join(SEP) + "</p>");
+      var meta = (has ? ["Total: " + (b.total || sumStats(b.stats)) + " points"] : []).concat(b.meta.split("\n").map(function (x) { return x.trim(); }).filter(Boolean));
+      if (meta.length) out.push('<p class="gx-meta">' + meta.map(esc).join(" · ") + "</p>");
+    } else if (b.type === "board") {
+      out.push(barHTML(b.title || "Quests", b.clock));
+      b.quests.forEach(function (q) {
+        var tick = q.state === "done" ? "☑" : q.state === "fail" ? "☒" : "☐";
+        var m = [q.rank && chip(q.rank), q.time && esc(q.time), q.series && "<em>" + esc(q.series) + "</em>"].filter(Boolean).join(" · ");
+        out.push('<div class="gx-quest' + (q.state !== "open" ? " gx-q-" + q.state : "") + '">' +
+          '<p class="gx-qname"><span class="gx-tick">' + tick + "</span><strong>" + fmt(q.name || "Unnamed quest") + "</strong></p>" + (m ? '<p class="gx-qmeta">' + m + "</p>" : "") +
+          pText(q.text).join("") + (q.reward.trim() ? '<p class="gx-reward"><strong>Reward:</strong> ' + fmt(q.reward) + "</p>" : "") + "</div>");
+      });
+      if (b.foot.trim()) out.push('<p class="gx-foot">' + fmt(b.foot) + "</p>");
+    } else if (b.type === "done") {
+      out.push(topRow(b.name || "Quest", "", '<p class="gx-stamp' + (/^f/i.test(b.word) ? " gx-failed" : "") + '">' + esc(b.word || "Complete") + "</p>"));
+      if (b.reward.trim()) out.push('<p class="gx-reward"><strong>Reward:</strong> ' + fmt(b.reward) + "</p>");
+    } else if (b.type === "feat") {
+      if (b.bar.trim()) out.push(barHTML(b.bar));
+      if (b.lab.trim()) out.push('<p class="gx-lab">' + fmt(b.lab) + "</p>");
+      out.push(topRow(b.name || "Unnamed feat", "", b.tier ? '<p class="gx-rank gx-word gx-t-' + b.tier.toLowerCase() + '"><strong>' + esc(b.tier) + "</strong></p>" : ""));
+      if (b.reward.trim()) out = out.concat(ticketHTML(b.reward));
+      out = out.concat(pText(b.note, "gx-note"));
+    } else if (b.type === "curse") {
+      cls += " gx-cursed";
+      if (b.bar.trim()) out.push(barHTML(b.bar));
+      out.push(topRow(b.name || "Unnamed curse", fmt(b.series), b.level ? '<p class="gx-rank gx-word gx-curse-lv"><strong>' + esc(b.level) + "</strong></p>" : ""));
+      out = out.concat(pText(b.text));
+      if (b.resolve.trim()) out.push('<p class="gx-resolve"><strong>Resolve:</strong> ' + fmt(b.resolve) + "</p>");
+      if (b.reward.trim()) out.push('<p class="gx-reward"><strong>Reward:</strong> ' + fmt(b.reward) + "</p>");
+    } else {
+      if (b.bar.trim()) out.push(barHTML(b.bar));
+      String(b.text).split("\n").forEach(function (l) { if (l.trim()) out.push(panelLine(l.trim())); });
+      if (!out.length) out.push('<p class="gx-line">…</p>');
+    }
+    var html = '<div class="' + cls + '">\n' + out.join("\n") + "\n</div>";
+    if (b.type === "item" && b.sealed) {
+      html = '<details class="gx-sealed"><summary class="gx-seal gx-s-' + look + '"><span class="gx-big">' + (b.token ? stars(b.token) : "✦") + '</span> <span class="gx-tap">' +
+        fmt(b.sealText || (b.token ? "Open the " + tokenName(b.token) : "Pull")) + "</span></summary>\n" + html + "\n</details>";
+    }
+    return html;
+  }
+
+  /* ---------- Reading this page's own HTML back in ---------- */
+  function readHTML(code) {
+    var doc = new DOMParser().parseFromString(code, "text/html"), look = "";
+    var boxes = [].map.call(doc.querySelectorAll(".gx-box"), function (el) {
+      var T = function (s, r) { var n = (r || el).querySelector(s); return n ? n.textContent.trim() : ""; };
+      var ps = function (s, r) { return [].map.call((r || el).querySelectorAll(s), unfmt).join("\n\n"); };
+      var type = (el.className.match(/\bgx-(item|board|done|feat|curse|panel)\b/) || [])[1] || "panel", b = blank(type);
+      look = (el.className.match(/\bgx-(card|hud|term|bronze|field)\b/) || [])[1] || look;
+      var strip = function (s) { return s.replace(/\*\*/g, ""); };
+      var rew = function (r) { return ps(".gx-reward", r).replace(/^\*\*Reward:\*\*\s*/, ""); };
+      var kind = el.querySelector(".gx-kind"), barT = T(".gx-bar strong");
+      if (type === "item") {
+        var tk = barT.match(/^(\w+)(?:-Star)? Token$/);
+        if (tk && inList(TOKENS, tk[1])) b.token = inList(TOKENS, tk[1]); else b.bar = barT;
+        b.name = strip(ps(".gx-name")); b.rank = T(".gx-rank strong"); b.num = inList(CHAOS, b.rank) ? T(".gx-rank span") : "";
+        if (kind) { b.series = T("em", kind); b.cat = kind.textContent.replace(b.series && kind.querySelector("em") ? kind.querySelector("em").textContent : "\u0000", "").replace(/\s*·\s*$/, "").trim(); }
+        b.text = ps(".gx-text");
+        el.querySelectorAll(".gx-st").forEach(function (s) { var m = s.textContent.match(/(\w+)\s+(\w+)/); if (m) b.stats[m[1]] = m[2]; });
+        T(".gx-meta").split(/\s+·\s+/).forEach(function (x) { var m = x.match(/^Total: (\d+) points$/); if (m) b.total = Number(m[1]) === sumStats(b.stats) ? "" : m[1]; else if (x) b.meta += (b.meta ? "\n" : "") + x; });
+        var d = el.closest("details.gx-sealed");
+        if (d) { b.sealed = true; var tp = T(".gx-tap", d); b.sealText = tp === (b.token ? "Open the " + tokenName(b.token) : "Pull") ? "" : tp; }
+      } else if (type === "board") {
+        b.title = barT; b.clock = T(".gx-clock"); b.foot = ps(".gx-foot");
+        b.quests = [].map.call(el.querySelectorAll(".gx-quest"), function (n) {
+          var q = blankQuest(), meta = n.querySelector(".gx-qmeta");
+          q.name = strip(unfmt(n.querySelector(".gx-qname strong"))); q.text = ps(".gx-text", n); q.reward = rew(n);
+          q.state = n.classList.contains("gx-q-done") ? "done" : n.classList.contains("gx-q-fail") ? "fail" : "open";
+          if (meta) { q.rank = T(".gx-chip", meta); q.series = T("em", meta); q.time = meta.textContent.split(/\s+·\s+/).filter(function (x) { x = x.trim(); return x !== q.rank && x !== q.series; }).join(" ").trim(); }
+          return q;
+        });
+      } else if (type === "done") { b.name = strip(ps(".gx-name")); b.word = T(".gx-stamp"); b.reward = rew(); }
+      else if (type === "feat") {
+        b.bar = barT; b.lab = ps(".gx-lab"); b.name = strip(ps(".gx-name")); b.tier = T(".gx-rank strong"); b.note = ps(".gx-note");
+        b.reward = [].map.call(el.querySelectorAll(".gx-ticket"), unfmt).join("\n");
+      } else if (type === "curse") {
+        b.bar = barT; b.name = strip(ps(".gx-name")); b.level = T(".gx-rank strong"); b.series = kind ? unfmt(kind) : ""; b.text = ps(".gx-text");
+        b.resolve = ps(".gx-resolve").replace(/^\*\*Resolve:\*\*\s*/, ""); b.reward = rew();
+      } else {
+        b.bar = barT;
+        b.text = [].map.call(el.querySelectorAll(".gx-line, .gx-sub, .gx-hr"), function (n) {
+          if (n.classList.contains("gx-hr")) return "---";
+          n.querySelectorAll(".gx-btn").forEach(function (x) { x.replaceWith("[" + x.textContent + "]"); });
+          n.querySelectorAll(".gx-chip").forEach(function (x) { x.replaceWith("(" + x.textContent + ")"); });
+          var t = unfmt(n).replace(/^\*\*([^*]+:)\*\*/, "$1");
+          return (n.classList.contains("gx-sub") ? "# " : n.classList.contains("gx-off") ? "~" : "") + t;
+        }).filter(function (t) { return t !== "…"; }).join("\n");
+      }
+      return b;
+    });
+    return { look: look, boxes: boxes };
+  }
+
+  /* ---------- State ---------- */
+  var KEY = "gacha-boxes-ao3:v1", LOOKS = [["card", "Star card"], ["hud", "Panel"], ["term", "Terminal"], ["bronze", "Bronze plate"], ["field", "Field issue"]];
+  var TYPE_LABEL = { item: "Item or pull", board: "Quest board", done: "Quest finished", feat: "Feat or deed", panel: "Panel (tickets, slots, status)", curse: "Curse" };
+  function exampleState() {
+    return { look: "card", boxes: [
+      make("item", { token: "3", name: "Magical Key", rank: "B", cat: "Arsenal", series: "The Legend of Zelda", text: "An enchanted skeleton key (with the head of a lion). No door will stay locked with this. (Only works if there is a physical tumbler lock.)", stats: { Magic: "A", Memetic: "D", Might: "E", Mind: "F", Motion: "F", Moxie: "F", Mutation: "F", Myth: "D" }, meta: "Return: Manual\nGift: Yes" }),
+      make("board", { clock: "Resets in 47:59", foot: "Fail one and the board closes for a week.", quests: [
+        { name: "I'm Batman", series: "", rank: "E", time: "24 hrs", text: "For the rest of the day refer to yourself as \"I'm Batman\" in a really gruff voice.", reward: "A Batsuit and the Adam West utility belt.", state: "done" },
+        { name: "The Mutant Terror of the Seas", series: "Terraria", rank: "B", time: "24 hrs", text: "Fish Duke Fishron out of the nearest large body of water and defeat him.", reward: "Bubble Gun, Razorblade Typhoon, Fishron Wings and the Duke Fishron Trophy.", state: "open" }] }),
+      make("feat", { name: "Death Metal", tier: "Gold", reward: "1× Choice Bronze" }),
+      make("item", { name: "Intermediate Mechanics", rank: "Uncommon", num: "2.3", cat: "Skill", text: "You are a decent mechanic, you can fix most mundane appliances when given the right tools and have a good knowledge base of how most machines work and how to build basic machines." }),
+      make("panel", { bar: "Tickets", text: "1× Advantage Bronze [PULL]\n1× Bronze Random [PULL]\n---\n[FUSE] Charges: 1\n[DISMANTLE] Salvage: 0.0\n# Ability slots\nSlot 1: Wind Cloak\n~Held: Object Attraction, Tinder" })
+    ] };
+  }
+  function tidy(st) {
+    if (!st || !Array.isArray(st.boxes)) return null;
+    st.look = LOOKS.some(function (l) { return l[0] === st.look; }) ? st.look : "card";
+    st.boxes = st.boxes.filter(function (b) { return b && TYPE_LABEL[b.type]; }).map(function (b) {
+      b = Object.assign(blank(b.type), b);
+      if (b.type === "board") b.quests = (b.quests || []).map(function (q) { return Object.assign(blankQuest(), q); });
+      return b;
+    });
+    return st;
+  }
+  var state = null;
+  try { state = tidy(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { state = null; }
+  if (!state) state = exampleState();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private window: fine */ } }
+
+  /* ---------- Editor ---------- */
+  function inp(f, label, v, ph, wide) { return '<div class="field' + (wide ? " wide" : "") + '"><label>' + label + '<input type="text" data-f="' + f + '" value="' + esc(v) + '" placeholder="' + esc(ph || "") + '"></label></div>'; }
+  function area(f, label, v, ph, rows) { return '<div class="field wide"><label>' + label + '<textarea data-f="' + f + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph || "") + '">' + esc(v) + "</textarea></label></div>"; }
+  function sel(f, label, opts) { return '<div class="field"><label>' + label + '<select data-f="' + f + '">' + opts + "</select></label></div>"; }
+  function rankOpts(cur, omniOnly) {
+    var g = function (label, list) { return '<optgroup label="' + label + '">' + list.map(function (r) { return opt(r, r, cur); }).join("") + "</optgroup>"; };
+    return opt("", "None", cur) + (omniOnly ? OMNI.map(function (r) { return opt(r, r, cur); }).join("") : g("Omni Gacha", OMNI) + g("Chaos Gacha", CHAOS));
+  }
+  function fieldsHTML(b, i) {
+    if (b.type === "item") {
+      return '<div class="grid">' + inp("name", "Name", b.name, "Magical Key", true) +
+        sel("rank", "Rank or rarity", rankOpts(b.rank)) + inp("cat", "Category", b.cat, "Arsenal, Ability, Trait…") + inp("series", "Series", b.series, "The Legend of Zelda") +
+        (inList(CHAOS, b.rank) ? inp("num", "Number (optional)", b.num, "2.3") : "") +
+        sel("token", "Star token (top strip)", opt("", "None", b.token) + TOKENS.map(function (t) { return opt(t, tokenName(t).replace(" Token", ""), b.token); }).join("")) +
+        (b.token ? "" : inp("bar", "Or your own top strip", b.bar, "Pull")) + "</div>" +
+        '<div class="grid">' + area("text", "Description", b.text, "Paste the card's text", 4) + "</div>" +
+        "<details" + (STATS.some(function (s) { return b.stats[s]; }) ? " open" : "") + '><summary class="hint">The eight stats (Omni Gacha)</summary><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(86px,1fr));margin-top:6px">' +
+        STATS.map(function (s) { return '<div class="field"><label>' + s + '<select data-stat="' + s + '">' + opt("", "–", b.stats[s] || "") + OMNI.map(function (r) { return opt(r, r, b.stats[s] || ""); }).join("") + "</select></label></div>"; }).join("") +
+        inp("total", "Total", b.total, "adds up itself") + "</div></details>" +
+        '<div class="grid">' + area("meta", "Small print, one per line (optional)", b.meta, "Growth: Train, Medium\nReturn: Manual\nGift: Yes", 2) + "</div>" +
+        '<label class="check"><input type="checkbox" data-f="sealed"' + (b.sealed ? " checked" : "") + "> Sealed: the reader clicks to open it</label>" +
+        (b.sealed ? '<div class="grid">' + inp("sealText", "Words on the seal", b.sealText, b.token ? "Open the " + tokenName(b.token) : "Pull", true) + "</div>" : "");
+    }
+    if (b.type === "board") {
+      return '<div class="grid">' + inp("title", "Title", b.title, "Challenge Dailies") + inp("clock", "Clock", b.clock, "Resets in 47:59") + "</div>" +
+        b.quests.map(function (q, j) {
+          return '<div class="sub" data-q="' + j + '"><div class="it-top">Quest ' + (j + 1) + '<span class="it-tools"><button type="button" class="icon-btn" data-act="q-del" title="Remove this quest" aria-label="Remove quest ' + (j + 1) + '">×</button></span></div><div class="grid">' +
+            inp("name", "Name", q.name, "Escort Mission", true) + sel("rank", "Rank", rankOpts(q.rank, true)) + inp("time", "Time limit", q.time, "24 hrs") + inp("series", "Series (optional)", q.series, "Terraria") +
+            sel("state", "Status", opt("open", "Open", q.state) + opt("done", "Done", q.state) + opt("fail", "Failed", q.state)) +
+            area("text", "What to do", q.text, "", 2) + area("reward", "Reward", q.reward, "", 1) + "</div></div>";
+        }).join("") +
+        '<div><button type="button" class="btn-small" data-act="q-add">+ Quest</button></div><div class="grid">' + inp("foot", "Line at the bottom (optional)", b.foot, "Fail one and the board closes for a week.", true) + "</div>";
+    }
+    if (b.type === "done") return '<div class="grid">' + inp("name", "Quest", b.name, "Escort Mission") + sel("word", "Stamp", opt("Complete", "Complete", b.word) + opt("Failed", "Failed", b.word)) + area("reward", "Reward", b.reward, "1,000,000 beli.", 2) + "</div>";
+    if (b.type === "feat") {
+      return '<div class="grid">' + inp("name", "Name", b.name, "Out the Back Door", true) + sel("tier", "Tier (Chaos)", opt("", "None", b.tier) + TIERS.map(function (t) { return opt(t, t, b.tier); }).join("")) +
+        inp("lab", "Small label", b.lab, "Feat achieved, Deed…") + inp("bar", "Top strip (optional)", b.bar, "Chaos Gacha") + area("reward", "Reward, one ticket per line", b.reward, "1× Choice Bronze", 2) + area("note", "Note (optional)", b.note, "Story in progress. Ticket held.", 1) + "</div>";
+    }
+    if (b.type === "curse") {
+      return '<div class="grid">' + inp("name", "Name", b.name, "Battle Maniac", true) + inp("level", "Level", b.level, "Major Curse") + inp("series", "Under the name (optional)", b.series, "Target: You") + inp("bar", "Top strip", b.bar, "Curse") +
+        area("text", "What it does", b.text, "", 3) + area("resolve", "How it lifts", b.resolve, "", 1) + area("reward", "What it pays (optional)", b.reward, "2× 4-Star", 1) + "</div>";
+    }
+    return '<div class="grid">' + inp("bar", "Top strip (optional)", b.bar, "Tickets", true) + area("text", "Lines", b.text, "1× Bronze Random [PULL]\nSlot 1: Wind Cloak", 6) + "</div>" +
+      '<p class="hint"><code>[PULL]</code> makes a button, <code>(Rare Ability)</code> a coloured badge, <code># Title</code> a small heading, <code>---</code> a line, and <code>~</code> in front greys a line out.</p>';
+  }
+  var items = $("#items"), ws = $("#workskin");
+  function renderEditor() {
+    items.innerHTML = state.boxes.length ? state.boxes.map(function (b, i) {
+      return '<div class="it" data-i="' + i + '"><div class="it-top">' + TYPE_LABEL[b.type] + '<span class="it-tools">' +
+        '<button type="button" class="btn-small" data-act="copy">Copy this box</button><span class="status" aria-live="polite"></span>' +
+        '<button type="button" class="icon-btn" data-act="up" title="Move up" aria-label="Move up"' + (i ? "" : " disabled") + '>↑</button><button type="button" class="icon-btn" data-act="down" title="Move down" aria-label="Move down"' + (i < state.boxes.length - 1 ? "" : " disabled") + '>↓</button>' +
+        '<button type="button" class="icon-btn" data-act="dup" title="Duplicate" aria-label="Duplicate">⧉</button><button type="button" class="icon-btn" data-act="del" title="Delete" aria-label="Delete">×</button></span></div>' + fieldsHTML(b, i) + "</div>";
+    }).join("") : '<p class="hint">No boxes yet. Paste one from a chapter, or add one below.</p>';
+  }
+  function render() {
+    var html = state.boxes.map(function (b) { return boxHTML(b, state.look); });
+    ws.innerHTML = (html.length ? "<p>The story goes on around the box, in AO3's own type.</p>\n" : "") + html.join("\n");
+    $("#code-out").value = html.join("\n\n");
+    document.querySelectorAll("[data-look]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.look === state.look)); });
+    save();
+  }
+  function all() { renderEditor(); render(); }
+
+  function target(el) {
+    var it = el.closest(".it"), b = state.boxes[Number(it.dataset.i)], q = el.closest("[data-q]");
+    return q ? b.quests[Number(q.dataset.q)] : b;
+  }
+  items.addEventListener("input", function (e) {
+    var el = e.target, o = target(el);
+    if (el.dataset.stat) { if (el.value) o.stats[el.dataset.stat] = el.value; else delete o.stats[el.dataset.stat]; }
+    else if (el.dataset.f) o[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value;
+    render();
+    if (/^(token|rank|sealed)$/.test(el.dataset.f || "") && o.type === "item") {          /* these show or hide other fields */
+      var i = el.closest(".it").dataset.i, f = el.dataset.f;
+      renderEditor(); var again = $('.it[data-i="' + i + '"] [data-f="' + f + '"]'); if (again) again.focus();
+    }
+  });
+  items.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-act]"); if (!btn) return;
+    var it = btn.closest(".it"), i = Number(it.dataset.i), b = state.boxes[i], a = btn.dataset.act, q = btn.closest("[data-q]");
+    if (a === "copy") { copy(boxHTML(b, state.look), $(".status", it)); return; }
+    if (a === "q-add") b.quests.push(blankQuest());
+    if (a === "q-del") b.quests.splice(Number(q.dataset.q), 1);
+    if (a === "up") state.boxes.splice(i - 1, 0, state.boxes.splice(i, 1)[0]);
+    if (a === "down") state.boxes.splice(i + 1, 0, state.boxes.splice(i, 1)[0]);
+    if (a === "dup") state.boxes.splice(i + 1, 0, JSON.parse(JSON.stringify(b)));
+    if (a === "del") state.boxes.splice(i, 1);
+    all();
+  });
+  document.querySelectorAll("[data-add]").forEach(function (b) {
+    b.addEventListener("click", function () { state.boxes.push(blank(b.dataset.add)); all(); items.lastElementChild.scrollIntoView({ block: "nearest" }); var f = $("input", items.lastElementChild); if (f) f.focus(); });
+  });
+  $("#looks").innerHTML = LOOKS.map(function (l) { return '<button type="button" data-look="' + l[0] + '" aria-pressed="false">' + l[1] + "</button>"; }).join("");
+  $("#looks").addEventListener("click", function (e) { var b = e.target.closest("[data-look]"); if (b) { state.look = b.dataset.look; render(); } });
+
+  /* ---------- Paste, copy, clear ---------- */
+  $("#paste-btn").addEventListener("click", function () {
+    var src = $("#paste-in").value, st = $("#paste-status"), got;
+    if (/class="gx-/.test(src)) { got = readHTML(src); if (got.look) state.look = got.look; got = got.boxes; } else got = readText(src);
+    got = (tidy({ look: "card", boxes: got }) || { boxes: [] }).boxes;
+    if (!got.length) { st.className = "hint bad"; st.textContent = "No box found in that. Paste the whole box, or the chapter it's in."; return; }
+    state.boxes = $("#paste-add").checked ? state.boxes.concat(got) : got;
+    all();
+    st.className = "hint ok"; st.textContent = got.length === 1 ? "Found 1 box." : "Found " + got.length + " boxes.";
+  });
+  $("#copy-code").addEventListener("click", function () { copy($("#code-out").value, $("#code-status")); });
+  $("#example-btn").addEventListener("click", function () { state = exampleState(); all(); });
+  $("#clear-btn").addEventListener("click", function () {
+    var b = this;
+    if (b.dataset.armed) { delete b.dataset.armed; b.textContent = "Clear"; state.boxes = []; all(); return; }
+    b.dataset.armed = "1"; b.textContent = "Click again to clear";
+    setTimeout(function () { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = "Clear"; } }, 3500);
+  });
+  all();
+
+})();
+</script>
+</body>
+</html>
