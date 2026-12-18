@@ -533,8 +533,9 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
    3. Paste this whole file there and save. If the story already has
       CSS, paste this under it. Every class here starts with "gx-".
 
-   Sections 1 to 7 are the same as the AO3 Work Skin. Section 8 is
-   Fiction.live's own: the button that opens a sealed token.
+   Sections 1 to 7 are the same as the AO3 Work Skin. Sections 8 and 9
+   are Fiction.live's own: the button that opens a sealed token, and
+   what the story's author sees.
    ===================================================================== */
 
 @@SKIN@@
@@ -566,11 +567,39 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
   text-align: center;
   cursor: pointer;
 }
+.gx-sealed .gx-seal .gx-press { display: block; margin: 0; padding: 0; }
 .gx-sealed .gx-new { animation: gx-open 0.5s ease-out both; }
 @keyframes gx-open {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: none; }
 }
+
+
+/* =====================================================================
+   9. WHAT THE AUTHOR SEES
+   Fiction.live shows a story's author the code instead of running it,
+   with the code's HTML drawn. In a code block that holds gacha boxes,
+   the loose code is hidden, so the boxes show the way readers will see
+   them, each sealed token with its seal under it. Code blocks without
+   a gacha box are left alone.
+   ===================================================================== */
+pre:has(code.language-fiction\.live .gx-box),
+pre code.language-fiction\.live:has(.gx-box) {
+  display: block;
+  line-height: 0;
+  white-space: normal;
+}
+pre code.language-fiction\.live:has(.gx-box) { visibility: hidden; }
+pre code.language-fiction\.live:has(.gx-box) .gx-box,
+pre code.language-fiction\.live:has(.gx-box) .gx-seal,
+pre code.language-fiction\.live:has(.gx-box) .gx-big,
+pre code.language-fiction\.live:has(.gx-box) .gx-tap,
+pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton {
+  visibility: visible;
+}
+pre code.language-fiction\.live:has(.gx-box) .gx-seal .gx-press { visibility: hidden; line-height: 0; }
+pre code.language-fiction\.live:has(.gx-box) .gx-tap,
+pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 1.4; }
 </script>
 
 <script>
@@ -981,7 +1010,7 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
         b.text = ps(".gx-text");
         el.querySelectorAll(".gx-st").forEach(function (s) { var m = s.textContent.match(/(\w+)\s+(\w+)/); if (m) b.stats[m[1]] = m[2]; });
         T(".gx-meta").split(/\s+·\s+/).forEach(function (x) { var m = x.match(/^Total: (\d+) points$/); if (m) b.total = Number(m[1]) === sumStats(b.stats) ? "" : m[1]; else if (x) b.meta += (b.meta ? "\n" : "") + x; });
-        var d = el.closest("details.gx-sealed");
+        var d = el.closest(".gx-sealed");
         if (d) { b.sealed = true; var tp = T(".gx-tap", d); b.sealText = tp === (b.token ? "Open the " + tokenName(b.token) : "Pull") ? "" : tp; }
       } else if (type === "board") {
         b.title = barT; b.clock = T(".gx-clock"); b.foot = ps(".gx-foot");
@@ -1017,7 +1046,8 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
   /* ---------- Code for Fiction.live ----------
      Fiction.live runs a Scripting Code Block through its own little language ({if}, {set},
      {button}, {refresh}) and then shows the HTML that's left, classes included. Most boxes are
-     plain HTML in there. A sealed token is a real button: a click sets a story variable and
+     plain HTML in there. The story's author sees the code instead, with its HTML drawn; the story
+     CSS hides the loose code there, so no command may sit inside a box's own class or text. A sealed token is a real button: a click sets a story variable and
      redraws the chapter, and the box shows in place of the seal. Variables, per code block:
        <id>t1, t2…  which tokens are open
        <id>l        the one opened last, so only that one grows in
@@ -1047,22 +1077,29 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
       zero.push("{set " + T + " 0}");
       var label = flText('<span class="gx-big">' + (b.token ? stars(b.token) : "✦") + '</span> <span class="gx-tap">' +
         fmt(b.sealText || (b.token ? "Open the " + tokenName(b.token) : "Pull")) + "</span>");
-      var open = flText(boxHTML(Object.assign({}, b, { sealed: false }), look)).replace('class="gx-box', 'class="gx-box@@NEW@@')
-        .replace("@@NEW@@", "{if " + L + " == " + k + "} gx-new{/if}");
-      return '<div class="gx-sealed">{if ' + T + "}" + open + "{/if}{else}" +
-        '<p class="gx-seal gx-s-' + look + '">' + flBtn(label, [T + " 1", L + " " + k]) + "</p>{/else}</div>";
+      var open = flText(boxHTML(Object.assign({}, b, { sealed: false }), look));
+      return '<div class="gx-sealed">{if ' + T + '}<div class="gx-open{if ' + L + " == " + k + '} gx-new{/if}">' + open + "</div>{/if}{else}" +
+        '<div class="gx-seal gx-s-' + look + '"><p class="gx-press">' + flBtn(label, [T + " 1", L + " " + k]) + "</p></div>{/else}</div>";
     });
-    var top = ["// Gacha boxes for Fiction.live: all of this goes inside one Scripting Code Block.", "// gacha-boxes-data " + toB64(json)];
+    var top = ["// Gacha boxes for Fiction.live: all of this goes inside one Scripting Code Block."];
     if (n) top.push("{if not " + id + "i}{set " + id + "i 1}{set " + L + " 0}" + zero.join("") + "{/if}");
     return top.concat(parts).join("\n");
   }
-  /* boxes from every Fiction.live code block in what was pasted */
+  /* Boxes from every Fiction.live code block in what was pasted. Each button keeps its label,
+     every other command goes, and what's left is this page's own HTML. Code from before
+     December 2026 carried a data line instead, which still loads. */
+  function isFL(src) { return /\{(if|button|set)\b/.test(src) || /gacha-boxes-data\s/.test(src); }
   function readFL(src) {
     var re = /gacha-boxes-data\s+([A-Za-z0-9+\/=]+)/g, m, look = "", boxes = [];
     while ((m = re.exec(src))) {
       try { var d = JSON.parse(fromB64(m[1])); if (d.look) look = d.look; boxes = boxes.concat(d.boxes || []); } catch (e) { /* a damaged line: skip it */ }
     }
-    return { look: look, boxes: boxes };
+    if (boxes.length) return { look: look, boxes: boxes };
+    var html = src.replace(/^[ \t]*\/\/.*$/gm, "")
+      .replace(/\{button\s+'((?:[^'\\]|\\.)*)'\}[\s\S]*?\{\/button\}/g, function (x, label) { return label.replace(/\\(.)/g, "$1"); })
+      .replace(/\{\/?(?:if|elseif|else|set|refresh)\b[^}]*\}/g, "")
+      .replace(/\/\u200b\//g, "//");
+    return readHTML(html);
   }
 
   /* A tiny runner for the part of Fiction.live's language that buildFL() writes, for the preview. */
@@ -1269,7 +1306,7 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
   /* ---------- Paste, copy, clear ---------- */
   $("#paste-btn").addEventListener("click", function () {
     var src = $("#paste-in").value, st = $("#paste-status"), got;
-    if (/gacha-boxes-data\s/.test(src)) { got = readFL(src); if (got.look) state.look = got.look; got = got.boxes; }
+    if (isFL(src)) { got = readFL(src); if (got.look) state.look = got.look; got = got.boxes; }
     else if (/class="gx-/.test(src)) { got = readHTML(src); if (got.look) state.look = got.look; got = got.boxes; } else got = readText(src);
     got = (tidy({ look: "card", boxes: got }) || { boxes: [] }).boxes;
     if (!got.length) { st.className = "hint bad"; st.textContent = "No box found in that. Paste the whole box, or the chapter it's in."; return; }

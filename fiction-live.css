@@ -10,8 +10,9 @@
    3. Paste this whole file there and save. If the story already has
       CSS, paste this under it. Every class here starts with "gx-".
 
-   Sections 1 to 7 are the same as the AO3 Work Skin. Section 8 is
-   Fiction.live's own: the button that opens a sealed token.
+   Sections 1 to 7 are the same as the AO3 Work Skin. Sections 8 and 9
+   are Fiction.live's own: the button that opens a sealed token, and
+   what the story's author sees.
    ===================================================================== */
 
 /* =====================================================================
@@ -374,8 +375,36 @@
   text-align: center;
   cursor: pointer;
 }
+.gx-sealed .gx-seal .gx-press { display: block; margin: 0; padding: 0; }
 .gx-sealed .gx-new { animation: gx-open 0.5s ease-out both; }
 @keyframes gx-open {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: none; }
 }
+
+
+/* =====================================================================
+   9. WHAT THE AUTHOR SEES
+   Fiction.live shows a story's author the code instead of running it,
+   with the code's HTML drawn. In a code block that holds gacha boxes,
+   the loose code is hidden, so the boxes show the way readers will see
+   them, each sealed token with its seal under it. Code blocks without
+   a gacha box are left alone.
+   ===================================================================== */
+pre:has(code.language-fiction\.live .gx-box),
+pre code.language-fiction\.live:has(.gx-box) {
+  display: block;
+  line-height: 0;
+  white-space: normal;
+}
+pre code.language-fiction\.live:has(.gx-box) { visibility: hidden; }
+pre code.language-fiction\.live:has(.gx-box) .gx-box,
+pre code.language-fiction\.live:has(.gx-box) .gx-seal,
+pre code.language-fiction\.live:has(.gx-box) .gx-big,
+pre code.language-fiction\.live:has(.gx-box) .gx-tap,
+pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton {
+  visibility: visible;
+}
+pre code.language-fiction\.live:has(.gx-box) .gx-seal .gx-press { visibility: hidden; line-height: 0; }
+pre code.language-fiction\.live:has(.gx-box) .gx-tap,
+pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 1.4; }

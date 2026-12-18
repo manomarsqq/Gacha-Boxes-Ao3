@@ -26,11 +26,13 @@ Fiction.live lets stories run scripts, so there a sealed token is a real button:
 1. **Once per story:** open *Story Settings* and turn on scripting. Fiction.live only loads a story's CSS when scripting is on. Then open your story's CSS page (the story's address with `/css` on the end), paste the story CSS (the button in the builder, or `fiction-live.css`) and save. If the story already has CSS, paste this under it.
 2. Switch the builder to **Fiction.live**, make the boxes and copy them.
 3. In the chapter editor, add a **Scripting Code Block** and paste the code inside it. Boxes from different scenes each have a **Copy this box** button, for a block of their own.
-4. Fiction.live shows authors the code instead of the result, so open the chapter in a private window to see what readers see.
+4. Fiction.live shows a story's author the code instead of running it. The story CSS hides the loose code in a gacha block, so you see the boxes as readers will, each sealed token with its seal under it. To click a seal open, open the chapter in a private window.
 
 To change a box later, copy the code back out of the code block and paste it into the builder. Several blocks pasted together all load.
 
-This hasn't been tried on a live Fiction.live story yet. It follows the [Disco Elysium builder](https://github.com/manomarsqq/Disco-Elysium-Ao3)'s way of doing it, but Fiction.live's own styles could still change how the boxes look.
+Tested on a Fiction.live story in December 2026: readers can open the seals, and the author's view shows the boxes. It works the same way as the [Disco Elysium builder](https://github.com/manomarsqq/Disco-Elysium-Ao3).
+
+Fiction.live saves `<` and `>` in a story's CSS as `&lt;` and `&gt;`, so `fiction-live.css` uses neither, not even in a comment. Keep it that way if you edit it.
 
 ## Files
 
