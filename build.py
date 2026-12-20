@@ -122,7 +122,7 @@ def main():
     sys.exit(bad)
 
 
-FL_PREFIX = ":is(body, #gx) "
+FL_BOOST = ":not(#gx)"
 
 
 def split_top(sel):
@@ -141,8 +141,10 @@ def split_top(sel):
 
 
 def strong_fl(css):
-    """Fiction.live's styles for chapter text outrank a plain class, so every rule
-    outside an @-block gets a prefix that counts as an id. Same as strongFL in the page."""
+    """Fiction.live's styles for chapter text outrank a plain class, so the first part of
+    every rule outside an @-block gets :not(#gx), which counts as an id. It must not name
+    anything outside the box: alpha.fiction.live puts its own ".fl-own" in front of every
+    rule, so "body .gx-box" would never match there. Same as strongFL in the page."""
     out, i, n = [], 0, len(css)
     while i < n:
         c, b = css.find("/*", i), css.find("{", i)
@@ -161,7 +163,7 @@ def strong_fl(css):
         if re.match(r"\s*@", sel):
             out.append(sel)
         else:
-            out.append(",".join(re.match(r"(\s*)([\s\S]*)", p).group(1) + FL_PREFIX + re.match(r"(\s*)([\s\S]*)", p).group(2)
+            out.append(",".join(re.sub(r"^\s*\.?[\w-]+", lambda m: m.group(0) + FL_BOOST, p, count=1)
                                 for p in split_top(sel)))
         out.append(css[b:j])
         i = j

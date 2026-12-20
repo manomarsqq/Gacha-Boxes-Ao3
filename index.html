@@ -535,8 +535,8 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 
    Sections 1 to 7 are the same as the AO3 Work Skin. Sections 8 and 9
    are Fiction.live's own: the button that opens a sealed token, and
-   what the story's author sees. Every rule starts with :is(body, #gx)
-   so that it outranks Fiction.live's own styles for chapter text.
+   what the story's author sees. The :not(#gx) in every rule makes it
+   outrank Fiction.live's own styles for chapter text.
    ===================================================================== */
 
 @@SKIN@@
@@ -1057,9 +1057,11 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
      through flRun() below. */
   var FL_CSS = $("#fl-css").textContent.trim().replace("@@SKIN@@", RAW_SKIN.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "").trim()) + "\n";
   /* Fiction.live's styles for chapter text (".nodeDetail .fieldBody p" zeroes every paragraph's
-     margins) outrank a plain class, so each rule of the story CSS gets a prefix that counts as an id.
+     margins) outrank a plain class, so the first part of each story CSS rule gets :not(#gx), which counts
+     as an id. It must not name anything outside the box: alpha.fiction.live puts its own ".fl-own" in
+     front of every rule, so "body .gx-box" would never match there.
      The builder's own preview uses FL_CSS without it. */
-  var FL_PREFIX = ":is(body, #gx) ";
+  var FL_BOOST = ":not(#gx)";
   function splitTop(sel) {
     var parts = [], d = 0, last = 0;
     for (var i = 0; i < sel.length; i++) {
@@ -1078,7 +1080,7 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
       var sel = css.slice(i, b), d = 1, j = b + 1;
       while (j < n && d) { if (css[j] === "{") d++; else if (css[j] === "}") d--; j++; }
       out += (/^\s*@/.test(sel) ? sel : splitTop(sel).map(function (p) {
-        var m = p.match(/^(\s*)([\s\S]*)$/); return m[1] + FL_PREFIX + m[2];
+        return p.replace(/^\s*\.?[\w-]+/, function (first) { return first + FL_BOOST; });
       }).join(",")) + css.slice(b, j);
       i = j;
     }

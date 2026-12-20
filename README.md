@@ -34,6 +34,8 @@ Tested on a Fiction.live story in December 2026: readers can open the seals, and
 
 Fiction.live saves `<` and `>` in a story's CSS as `&lt;` and `&gt;`, so `fiction-live.css` uses neither, not even in a comment. Keep it that way if you edit it.
 
+It works on alpha.fiction.live too. Alpha puts `.fl-own` (the story area) in front of every rule, so no rule can start from something outside it, like `body`.
+
 ## Files
 
 - `index.html`: the builder, with the skin copied inside it.

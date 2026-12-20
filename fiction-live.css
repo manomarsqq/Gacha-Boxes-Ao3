@@ -12,14 +12,14 @@
 
    Sections 1 to 7 are the same as the AO3 Work Skin. Sections 8 and 9
    are Fiction.live's own: the button that opens a sealed token, and
-   what the story's author sees. Every rule starts with :is(body, #gx)
-   so that it outranks Fiction.live's own styles for chapter text.
+   what the story's author sees. The :not(#gx) in every rule makes it
+   outrank Fiction.live's own styles for chapter text.
    ===================================================================== */
 
 /* =====================================================================
    1. THE BOX
    ===================================================================== */
-:is(body, #gx) .gx-box {
+.gx-box:not(#gx) {
   position: relative;
   box-sizing: border-box;
   max-width: 35em;
@@ -30,11 +30,11 @@
   line-height: 1.5;
   text-align: left;
 }
-:is(body, #gx) .gx-box p { margin: 0.7em 0 0; padding: 0; text-indent: 0; text-align: left; }
-:is(body, #gx) .gx-box .gx-sep { display: none; }            /* dots that only show when the skin is off */
+.gx-box:not(#gx) p { margin: 0.7em 0 0; padding: 0; text-indent: 0; text-align: left; }
+.gx-box:not(#gx) .gx-sep { display: none; }            /* dots that only show when the skin is off */
 
 /* the strip across the top */
-:is(body, #gx) .gx-box .gx-bar {
+.gx-box:not(#gx) .gx-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -45,18 +45,18 @@
   font-size: 1em;
   letter-spacing: 0.06em;
 }
-:is(body, #gx) .gx-box .gx-bar strong { font-weight: bold; }
-:is(body, #gx) .gx-box .gx-stars { letter-spacing: 0.12em; }
-:is(body, #gx) .gx-box .gx-clock { font-size: 0.85em; letter-spacing: 0.04em; }
+.gx-box:not(#gx) .gx-bar strong { font-weight: bold; }
+.gx-box:not(#gx) .gx-stars { letter-spacing: 0.12em; }
+.gx-box:not(#gx) .gx-clock { font-size: 0.85em; letter-spacing: 0.04em; }
 
 /* name on the left, rank badge on the right */
-:is(body, #gx) .gx-box .gx-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; column-gap: 1em; margin: 0; }
-:is(body, #gx) .gx-box .gx-id { flex: 1 1 9em; min-width: 0; margin-bottom: 0.2em; }
-:is(body, #gx) .gx-box .gx-name { margin: 0; font-size: 1.4em; line-height: 1.2; font-weight: bold; }
-:is(body, #gx) .gx-box .gx-kind { margin-top: 0.25em; font-size: 0.88em; }
-:is(body, #gx) .gx-box .gx-text { margin-top: 0.9em; }
-:is(body, #gx) .gx-box .gx-meta { margin-top: 0.8em; font-size: 0.84em; }
-:is(body, #gx) .gx-box .gx-foot { margin-top: 1.1em; font-size: 0.84em; text-align: center; }
+.gx-box:not(#gx) .gx-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; column-gap: 1em; margin: 0; }
+.gx-box:not(#gx) .gx-id { flex: 1 1 9em; min-width: 0; margin-bottom: 0.2em; }
+.gx-box:not(#gx) .gx-name { margin: 0; font-size: 1.4em; line-height: 1.2; font-weight: bold; }
+.gx-box:not(#gx) .gx-kind { margin-top: 0.25em; font-size: 0.88em; }
+.gx-box:not(#gx) .gx-text { margin-top: 0.9em; }
+.gx-box:not(#gx) .gx-meta { margin-top: 0.8em; font-size: 0.84em; }
+.gx-box:not(#gx) .gx-foot { margin-top: 1.1em; font-size: 0.84em; text-align: center; }
 
 
 /* =====================================================================
@@ -64,7 +64,7 @@
    Omni Gacha F to EX and Chaos Gacha Trash to Transcendent, in the
    colours their own sites use.
    ===================================================================== */
-:is(body, #gx) .gx-box .gx-rank {
+.gx-box:not(#gx) .gx-rank {
   flex: none;
   margin: 0;
   min-width: 2.9em;
@@ -76,46 +76,46 @@
   font-family: Arial, Helvetica, sans-serif;
   text-shadow: none;
 }
-:is(body, #gx) .gx-box .gx-rank strong { display: block; font-size: 1.55em; line-height: 1.1; font-weight: bold; }
-:is(body, #gx) .gx-box .gx-rank span { display: block; font-size: 0.62em; letter-spacing: 0.14em; text-transform: uppercase; }
-:is(body, #gx) .gx-box .gx-word strong { font-size: 0.95em; letter-spacing: 0.03em; }     /* Chaos: a word instead of a letter */
-:is(body, #gx) .gx-box .gx-word span { font-size: 0.72em; letter-spacing: 0.06em; }
+.gx-box:not(#gx) .gx-rank strong { display: block; font-size: 1.55em; line-height: 1.1; font-weight: bold; }
+.gx-box:not(#gx) .gx-rank span { display: block; font-size: 0.62em; letter-spacing: 0.14em; text-transform: uppercase; }
+.gx-box:not(#gx) .gx-word strong { font-size: 0.95em; letter-spacing: 0.03em; }     /* Chaos: a word instead of a letter */
+.gx-box:not(#gx) .gx-word span { font-size: 0.72em; letter-spacing: 0.06em; }
 
-:is(body, #gx) .gx-box .gx-r-f   { background-color: #551f00; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-r-e   { background-color: #666666; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-r-d   { background-color: #00cdff; color: #06222b; }
-:is(body, #gx) .gx-box .gx-r-c   { background-color: #7ed581; color: #0d2a0e; }
-:is(body, #gx) .gx-box .gx-r-b   { background-color: #ff8f00; color: #2b1700; }
-:is(body, #gx) .gx-box .gx-r-a   { background-color: #cd0000; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-r-s   { background-color: #f8bbd0; color: #4a0f24; }
-:is(body, #gx) .gx-box .gx-r-ss  { background-color: #f06292; color: #2e0413; }
-:is(body, #gx) .gx-box .gx-r-sss { background-color: #cd00cd; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-r-ex  { background-color: #ffeb3b; color: #332c00; }
+.gx-box:not(#gx) .gx-r-f   { background-color: #551f00; color: #ffffff; }
+.gx-box:not(#gx) .gx-r-e   { background-color: #666666; color: #ffffff; }
+.gx-box:not(#gx) .gx-r-d   { background-color: #00cdff; color: #06222b; }
+.gx-box:not(#gx) .gx-r-c   { background-color: #7ed581; color: #0d2a0e; }
+.gx-box:not(#gx) .gx-r-b   { background-color: #ff8f00; color: #2b1700; }
+.gx-box:not(#gx) .gx-r-a   { background-color: #cd0000; color: #ffffff; }
+.gx-box:not(#gx) .gx-r-s   { background-color: #f8bbd0; color: #4a0f24; }
+.gx-box:not(#gx) .gx-r-ss  { background-color: #f06292; color: #2e0413; }
+.gx-box:not(#gx) .gx-r-sss { background-color: #cd00cd; color: #ffffff; }
+.gx-box:not(#gx) .gx-r-ex  { background-color: #ffeb3b; color: #332c00; }
 
-:is(body, #gx) .gx-box .gx-c-trash        { background-color: #a39589; color: #1f1a15; }
-:is(body, #gx) .gx-box .gx-c-common       { background-color: #9c7e5a; color: #170f04; }
-:is(body, #gx) .gx-box .gx-c-uncommon     { background-color: #aed1d1; color: #10302f; }
-:is(body, #gx) .gx-box .gx-c-rare         { background-color: #11d939; color: #032b0b; }
-:is(body, #gx) .gx-box .gx-c-elite        { background-color: #1172d9; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-c-epic         { background-color: #6811d9; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-c-legendary    { background-color: #f7d40a; color: #332b00; }
-:is(body, #gx) .gx-box .gx-c-mythical     { background-color: #fc61ff; color: #360037; }
-:is(body, #gx) .gx-box .gx-c-divine       { background-color: #ff8c00; color: #2e1900; }
-:is(body, #gx) .gx-box .gx-c-transcendent { background-color: #ff0000; color: #ffffff; }
+.gx-box:not(#gx) .gx-c-trash        { background-color: #a39589; color: #1f1a15; }
+.gx-box:not(#gx) .gx-c-common       { background-color: #9c7e5a; color: #170f04; }
+.gx-box:not(#gx) .gx-c-uncommon     { background-color: #aed1d1; color: #10302f; }
+.gx-box:not(#gx) .gx-c-rare         { background-color: #11d939; color: #032b0b; }
+.gx-box:not(#gx) .gx-c-elite        { background-color: #1172d9; color: #ffffff; }
+.gx-box:not(#gx) .gx-c-epic         { background-color: #6811d9; color: #ffffff; }
+.gx-box:not(#gx) .gx-c-legendary    { background-color: #f7d40a; color: #332b00; }
+.gx-box:not(#gx) .gx-c-mythical     { background-color: #fc61ff; color: #360037; }
+.gx-box:not(#gx) .gx-c-divine       { background-color: #ff8c00; color: #2e1900; }
+.gx-box:not(#gx) .gx-c-transcendent { background-color: #ff0000; color: #ffffff; }
 
 /* feat and ticket tiers */
-:is(body, #gx) .gx-box .gx-t-bronze    { background-color: #b06a34; color: #ffffff; }
-:is(body, #gx) .gx-box .gx-t-silver    { background-color: #c9ced6; color: #23272e; }
-:is(body, #gx) .gx-box .gx-t-gold      { background-color: #e9b92b; color: #2f2300; }
-:is(body, #gx) .gx-box .gx-t-platinum  { background-color: #b9dfe2; color: #12312f; }
-:is(body, #gx) .gx-box .gx-t-diamond   { background-color: #62d0ff; color: #04293a; }
-:is(body, #gx) .gx-box .gx-t-legendary { background-color: #f7d40a; color: #332b00; }
-:is(body, #gx) .gx-box .gx-t-mythical  { background-color: #fc61ff; color: #360037; }
-:is(body, #gx) .gx-box .gx-t-divine    { background-color: #ff8c00; color: #2e1900; }
-:is(body, #gx) .gx-box .gx-t-star      { background-color: #f1c531; color: #33270a; }
+.gx-box:not(#gx) .gx-t-bronze    { background-color: #b06a34; color: #ffffff; }
+.gx-box:not(#gx) .gx-t-silver    { background-color: #c9ced6; color: #23272e; }
+.gx-box:not(#gx) .gx-t-gold      { background-color: #e9b92b; color: #2f2300; }
+.gx-box:not(#gx) .gx-t-platinum  { background-color: #b9dfe2; color: #12312f; }
+.gx-box:not(#gx) .gx-t-diamond   { background-color: #62d0ff; color: #04293a; }
+.gx-box:not(#gx) .gx-t-legendary { background-color: #f7d40a; color: #332b00; }
+.gx-box:not(#gx) .gx-t-mythical  { background-color: #fc61ff; color: #360037; }
+.gx-box:not(#gx) .gx-t-divine    { background-color: #ff8c00; color: #2e1900; }
+.gx-box:not(#gx) .gx-t-star      { background-color: #f1c531; color: #33270a; }
 
 /* a small badge in running text */
-:is(body, #gx) .gx-box .gx-chip {
+.gx-box:not(#gx) .gx-chip {
   display: inline-block;
   padding: 0 0.45em;
   border-radius: 3px;
@@ -132,8 +132,8 @@
    3. ITEMS: THE EIGHT STATS
    Four across on a computer, two across on a phone.
    ===================================================================== */
-:is(body, #gx) .gx-box .gx-stats { display: flex; flex-wrap: wrap; column-gap: 1.4em; margin-top: 0.9em; font-size: 0.86em; }
-:is(body, #gx) .gx-box .gx-st {
+.gx-box:not(#gx) .gx-stats { display: flex; flex-wrap: wrap; column-gap: 1.4em; margin-top: 0.9em; font-size: 0.86em; }
+.gx-box:not(#gx) .gx-st {
   flex: 1 1 7.1em;
   display: flex;
   justify-content: space-between;
@@ -141,7 +141,7 @@
   padding: 0.22em 0;
   border-bottom: 1px solid rgba(128, 128, 128, 0.4);
 }
-:is(body, #gx) .gx-box .gx-st strong {
+.gx-box:not(#gx) .gx-st strong {
   min-width: 2.1em;
   padding: 0 0.2em;
   border-radius: 3px;
@@ -152,22 +152,22 @@
   line-height: 1.5;
   text-shadow: none;
 }
-:is(body, #gx) .gx-box .gx-none { opacity: 0.5; }            /* an F: nothing there */
+.gx-box:not(#gx) .gx-none { opacity: 0.5; }            /* an F: nothing there */
 
 
 /* =====================================================================
    4. QUESTS
    ===================================================================== */
-:is(body, #gx) .gx-box .gx-quest { margin: 0; padding: 0.9em 0 0.95em; border-bottom: 1px dashed rgba(128, 128, 128, 0.6); }
-:is(body, #gx) .gx-box .gx-qname { margin: 0; font-size: 1.1em; line-height: 1.3; font-weight: bold; }
-:is(body, #gx) .gx-box .gx-tick { display: inline-block; width: 1.4em; font-weight: normal; }
-:is(body, #gx) .gx-box .gx-qmeta { margin: 0.25em 0 0 1.55em; font-size: 0.84em; }
-:is(body, #gx) .gx-box .gx-quest .gx-text { margin: 0.45em 0 0 1.3em; }
-:is(body, #gx) .gx-box .gx-quest .gx-reward { margin: 0.45em 0 0 1.3em; }
-:is(body, #gx) .gx-box .gx-q-done .gx-qname strong, :is(body, #gx) .gx-box .gx-q-fail .gx-qname strong { text-decoration: line-through; }
-:is(body, #gx) .gx-box .gx-q-done, :is(body, #gx) .gx-box .gx-q-fail { opacity: 0.65; }
+.gx-box:not(#gx) .gx-quest { margin: 0; padding: 0.9em 0 0.95em; border-bottom: 1px dashed rgba(128, 128, 128, 0.6); }
+.gx-box:not(#gx) .gx-qname { margin: 0; font-size: 1.1em; line-height: 1.3; font-weight: bold; }
+.gx-box:not(#gx) .gx-tick { display: inline-block; width: 1.4em; font-weight: normal; }
+.gx-box:not(#gx) .gx-qmeta { margin: 0.25em 0 0 1.55em; font-size: 0.84em; }
+.gx-box:not(#gx) .gx-quest .gx-text { margin: 0.45em 0 0 1.3em; }
+.gx-box:not(#gx) .gx-quest .gx-reward { margin: 0.45em 0 0 1.3em; }
+.gx-box:not(#gx) .gx-q-done .gx-qname strong, .gx-box:not(#gx) .gx-q-fail .gx-qname strong { text-decoration: line-through; }
+.gx-box:not(#gx) .gx-q-done, .gx-box:not(#gx) .gx-q-fail { opacity: 0.65; }
 
-:is(body, #gx) .gx-box .gx-stamp {
+.gx-box:not(#gx) .gx-stamp {
   flex: none;
   margin: 0;
   padding: 0.15em 0.6em;
@@ -180,16 +180,16 @@
   text-transform: uppercase;
   transform: rotate(-5deg);
 }
-:is(body, #gx) .gx-box .gx-failed { border-color: #c62f24; color: #c62f24; }
+.gx-box:not(#gx) .gx-failed { border-color: #c62f24; color: #c62f24; }
 
 
 /* =====================================================================
    5. FEATS, TICKETS, CURSES, PANELS
    ===================================================================== */
-:is(body, #gx) .gx-box .gx-lab { margin: 0 0 0.15em; font-size: 0.78em; letter-spacing: 0.16em; text-transform: uppercase; }
+.gx-box:not(#gx) .gx-lab { margin: 0 0 0.15em; font-size: 0.78em; letter-spacing: 0.16em; text-transform: uppercase; }
 
 /* the ticket a feat pays: a stub with a torn-off edge */
-:is(body, #gx) .gx-box .gx-ticket {
+.gx-box:not(#gx) .gx-ticket {
   display: table;
   margin: 1em 0 0;
   padding: 0.35em 1em 0.35em 0.9em;
@@ -198,14 +198,14 @@
   font-weight: bold;
   text-shadow: none;
 }
-:is(body, #gx) .gx-box .gx-note { margin-top: 0.8em; font-style: italic; }
+.gx-box:not(#gx) .gx-note { margin-top: 0.8em; font-style: italic; }
 
-:is(body, #gx) .gx-box .gx-line { margin-top: 0.35em; }
-:is(body, #gx) .gx-box .gx-line:first-child { margin-top: 0; }
-:is(body, #gx) .gx-box .gx-sub { margin-top: 1em; font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; }
-:is(body, #gx) .gx-box .gx-off { opacity: 0.55; }            /* a greyed-out line */
-:is(body, #gx) .gx-box .gx-btn { display: inline-block; padding: 0 0.6em; border: 1px solid; border-radius: 4px; font-size: 0.9em; font-weight: bold; letter-spacing: 0.06em; }
-:is(body, #gx) .gx-box .gx-hr { width: 100%; margin: 0.9em 0 0; border: 0; border-top: 1px solid rgba(128, 128, 128, 0.5); height: 0; }
+.gx-box:not(#gx) .gx-line { margin-top: 0.35em; }
+.gx-box:not(#gx) .gx-line:first-child { margin-top: 0; }
+.gx-box:not(#gx) .gx-sub { margin-top: 1em; font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; }
+.gx-box:not(#gx) .gx-off { opacity: 0.55; }            /* a greyed-out line */
+.gx-box:not(#gx) .gx-btn { display: inline-block; padding: 0 0.6em; border: 1px solid; border-radius: 4px; font-size: 0.9em; font-weight: bold; letter-spacing: 0.06em; }
+.gx-box:not(#gx) .gx-hr { width: 100%; margin: 0.9em 0 0; border: 0; border-top: 1px solid rgba(128, 128, 128, 0.5); height: 0; }
 
 
 /* =====================================================================
@@ -214,9 +214,9 @@
    plain details element. In a downloaded copy it opens by itself or
    shows the line as text.
    ===================================================================== */
-:is(body, #gx) .gx-sealed { margin: 1.6em auto; max-width: 35em; padding: 0; text-align: center; }
-:is(body, #gx) .gx-sealed .gx-box { margin: 0 auto; }
-:is(body, #gx) .gx-sealed .gx-seal {
+.gx-sealed:not(#gx) { margin: 1.6em auto; max-width: 35em; padding: 0; text-align: center; }
+.gx-sealed:not(#gx) .gx-box { margin: 0 auto; }
+.gx-sealed:not(#gx) .gx-seal {
   display: block;
   list-style: none;
   max-width: 17em;
@@ -228,12 +228,12 @@
   border-radius: 8px;
   transition: transform 0.2s;
 }
-:is(body, #gx) .gx-sealed .gx-seal::-webkit-details-marker { display: none; }
-:is(body, #gx) .gx-sealed .gx-seal:hover { transform: scale(1.04); }
-:is(body, #gx) .gx-sealed .gx-seal p { display: inline; margin: 0; padding: 0; }    /* in case AO3 wraps the words in a paragraph */
-:is(body, #gx) .gx-sealed .gx-big { display: block; font-size: 1.9em; line-height: 1.2; letter-spacing: 0.08em; }
-:is(body, #gx) .gx-sealed .gx-tap { display: block; font-size: 0.78em; letter-spacing: 0.1em; opacity: 0.8; }
-:is(body, #gx) .gx-sealed[open] .gx-seal { display: none; }
+.gx-sealed:not(#gx) .gx-seal::-webkit-details-marker { display: none; }
+.gx-sealed:not(#gx) .gx-seal:hover { transform: scale(1.04); }
+.gx-sealed:not(#gx) .gx-seal p { display: inline; margin: 0; padding: 0; }    /* in case AO3 wraps the words in a paragraph */
+.gx-sealed:not(#gx) .gx-big { display: block; font-size: 1.9em; line-height: 1.2; letter-spacing: 0.08em; }
+.gx-sealed:not(#gx) .gx-tap { display: block; font-size: 0.78em; letter-spacing: 0.1em; opacity: 0.8; }
+.gx-sealed:not(#gx)[open] .gx-seal { display: none; }
 
 
 /* =====================================================================
@@ -241,7 +241,7 @@
    ===================================================================== */
 
 /* ---------- Star card: yellow card with the folds still in it ---------- */
-:is(body, #gx) .gx-card {
+.gx-card:not(#gx) {
   background-color: #fbe9a6;
   background-image:
     linear-gradient(90deg, transparent 49.7%, rgba(122, 84, 0, 0.2) 50%, rgba(255, 255, 255, 0.45) 50.3%, transparent 51%),
@@ -254,12 +254,12 @@
   color: #33270a;
   font-family: Rockwell, "American Typewriter", "Courier New", Courier, monospace;
 }
-:is(body, #gx) .gx-card .gx-bar { background-color: #d9a514; color: #2a1f03; border-bottom: 1px solid #b4860c; }
-:is(body, #gx) .gx-card .gx-kind, :is(body, #gx) .gx-card .gx-qmeta, :is(body, #gx) .gx-card .gx-meta, :is(body, #gx) .gx-card .gx-foot, :is(body, #gx) .gx-card .gx-lab, :is(body, #gx) .gx-card .gx-sub { color: #6a5112; }
-:is(body, #gx) .gx-sealed .gx-s-card { background-color: #f1c531; background-image: linear-gradient(150deg, #fbe48a, #e9b51c 60%, #cf960b); color: #3a2b04; border: 1px solid #a87a08; box-shadow: 0 2px 8px rgba(60, 42, 0, 0.45); font-family: Rockwell, "American Typewriter", "Courier New", Courier, monospace; }
+.gx-card:not(#gx) .gx-bar { background-color: #d9a514; color: #2a1f03; border-bottom: 1px solid #b4860c; }
+.gx-card:not(#gx) .gx-kind, .gx-card:not(#gx) .gx-qmeta, .gx-card:not(#gx) .gx-meta, .gx-card:not(#gx) .gx-foot, .gx-card:not(#gx) .gx-lab, .gx-card:not(#gx) .gx-sub { color: #6a5112; }
+.gx-sealed:not(#gx) .gx-s-card { background-color: #f1c531; background-image: linear-gradient(150deg, #fbe48a, #e9b51c 60%, #cf960b); color: #3a2b04; border: 1px solid #a87a08; box-shadow: 0 2px 8px rgba(60, 42, 0, 0.45); font-family: Rockwell, "American Typewriter", "Courier New", Courier, monospace; }
 
 /* ---------- Panel: a window only he can see ---------- */
-:is(body, #gx) .gx-hud {
+.gx-hud:not(#gx) {
   background-color: #0c1a2c;
   background-image: linear-gradient(180deg, #14304c 0%, #0c1a2c 45%, #091320 100%);
   border: 1px solid #3f7fa8;
@@ -268,17 +268,17 @@
   color: #dceefa;
   font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
 }
-:is(body, #gx) .gx-hud::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-top: 3px solid #7fd6ff; border-left: 3px solid #7fd6ff; }
-:is(body, #gx) .gx-hud::after { content: ""; position: absolute; bottom: 0; right: 0; width: 16px; height: 16px; border-bottom: 3px solid #7fd6ff; border-right: 3px solid #7fd6ff; }
-:is(body, #gx) .gx-hud .gx-bar { background-color: rgba(127, 214, 255, 0.13); color: #a9e3ff; border-bottom: 1px solid #2d5f80; font-size: 0.92em; }
-:is(body, #gx) .gx-hud .gx-name { color: #ffffff; font-weight: 600; }
-:is(body, #gx) .gx-hud .gx-kind, :is(body, #gx) .gx-hud .gx-qmeta, :is(body, #gx) .gx-hud .gx-meta, :is(body, #gx) .gx-hud .gx-foot, :is(body, #gx) .gx-hud .gx-lab, :is(body, #gx) .gx-hud .gx-sub { color: #8dbcd6; }
-:is(body, #gx) .gx-hud .gx-stamp { border-color: #74e08a; color: #74e08a; }
-:is(body, #gx) .gx-hud .gx-failed { border-color: #ff8377; color: #ff8377; }
-:is(body, #gx) .gx-sealed .gx-s-hud { background-color: #0c1a2c; color: #a9e3ff; border: 1px solid #7fd6ff; border-radius: 2px; box-shadow: 0 0 14px rgba(84, 190, 240, 0.5); font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.gx-hud:not(#gx)::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-top: 3px solid #7fd6ff; border-left: 3px solid #7fd6ff; }
+.gx-hud:not(#gx)::after { content: ""; position: absolute; bottom: 0; right: 0; width: 16px; height: 16px; border-bottom: 3px solid #7fd6ff; border-right: 3px solid #7fd6ff; }
+.gx-hud:not(#gx) .gx-bar { background-color: rgba(127, 214, 255, 0.13); color: #a9e3ff; border-bottom: 1px solid #2d5f80; font-size: 0.92em; }
+.gx-hud:not(#gx) .gx-name { color: #ffffff; font-weight: 600; }
+.gx-hud:not(#gx) .gx-kind, .gx-hud:not(#gx) .gx-qmeta, .gx-hud:not(#gx) .gx-meta, .gx-hud:not(#gx) .gx-foot, .gx-hud:not(#gx) .gx-lab, .gx-hud:not(#gx) .gx-sub { color: #8dbcd6; }
+.gx-hud:not(#gx) .gx-stamp { border-color: #74e08a; color: #74e08a; }
+.gx-hud:not(#gx) .gx-failed { border-color: #ff8377; color: #ff8377; }
+.gx-sealed:not(#gx) .gx-s-hud { background-color: #0c1a2c; color: #a9e3ff; border: 1px solid #7fd6ff; border-radius: 2px; box-shadow: 0 0 14px rgba(84, 190, 240, 0.5); font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
 
 /* ---------- Terminal: green phosphor on black ---------- */
-:is(body, #gx) .gx-term {
+.gx-term:not(#gx) {
   background-color: #070c08;
   background-image: repeating-linear-gradient(180deg, rgba(61, 220, 132, 0.07) 0, rgba(61, 220, 132, 0.07) 1px, transparent 1px, transparent 4px);
   border: 2px solid #35b56f;
@@ -287,16 +287,16 @@
   color: #4fe394;
   font-family: "Courier New", Courier, monospace;
 }
-:is(body, #gx) .gx-term .gx-bar { background-color: #35b56f; color: #04140a; letter-spacing: 0.14em; }
-:is(body, #gx) .gx-term .gx-name { color: #c6ffde; text-shadow: 0 0 8px rgba(61, 220, 132, 0.75); }
-:is(body, #gx) .gx-term .gx-kind, :is(body, #gx) .gx-term .gx-qmeta, :is(body, #gx) .gx-term .gx-meta, :is(body, #gx) .gx-term .gx-foot, :is(body, #gx) .gx-term .gx-lab, :is(body, #gx) .gx-term .gx-sub { color: #43b877; }
-:is(body, #gx) .gx-term .gx-line strong, :is(body, #gx) .gx-term .gx-reward strong { color: #c6ffde; }
-:is(body, #gx) .gx-term .gx-stamp { border-color: #4fe394; color: #4fe394; }
-:is(body, #gx) .gx-term .gx-failed { border-color: #ff6f60; color: #ff6f60; }
-:is(body, #gx) .gx-sealed .gx-s-term { background-color: #070c08; color: #4fe394; border: 2px solid #35b56f; box-shadow: 0 0 12px rgba(61, 220, 132, 0.5); font-family: "Courier New", Courier, monospace; }
+.gx-term:not(#gx) .gx-bar { background-color: #35b56f; color: #04140a; letter-spacing: 0.14em; }
+.gx-term:not(#gx) .gx-name { color: #c6ffde; text-shadow: 0 0 8px rgba(61, 220, 132, 0.75); }
+.gx-term:not(#gx) .gx-kind, .gx-term:not(#gx) .gx-qmeta, .gx-term:not(#gx) .gx-meta, .gx-term:not(#gx) .gx-foot, .gx-term:not(#gx) .gx-lab, .gx-term:not(#gx) .gx-sub { color: #43b877; }
+.gx-term:not(#gx) .gx-line strong, .gx-term:not(#gx) .gx-reward strong { color: #c6ffde; }
+.gx-term:not(#gx) .gx-stamp { border-color: #4fe394; color: #4fe394; }
+.gx-term:not(#gx) .gx-failed { border-color: #ff6f60; color: #ff6f60; }
+.gx-sealed:not(#gx) .gx-s-term { background-color: #070c08; color: #4fe394; border: 2px solid #35b56f; box-shadow: 0 0 12px rgba(61, 220, 132, 0.5); font-family: "Courier New", Courier, monospace; }
 
 /* ---------- Bronze: an engraved plate with four rivets ---------- */
-:is(body, #gx) .gx-bronze {
+.gx-bronze:not(#gx) {
   background-color: #dba76d;
   background-image:
     radial-gradient(circle at left 9px top 9px, #f9dcb4 0, #8a5626 2px, #5f3814 4px, transparent 5px),
@@ -310,15 +310,15 @@
   color: #2a1605;
   font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
 }
-:is(body, #gx) .gx-bronze .gx-bar { background-color: #6d401a; background-image: linear-gradient(180deg, #7f4d22, #5b3414); color: #ffe4bf; font-variant: small-caps; letter-spacing: 0.12em; }
-:is(body, #gx) .gx-bronze .gx-name { text-shadow: 0 1px 0 rgba(255, 238, 214, 0.75); }
-:is(body, #gx) .gx-bronze .gx-kind, :is(body, #gx) .gx-bronze .gx-qmeta, :is(body, #gx) .gx-bronze .gx-meta, :is(body, #gx) .gx-bronze .gx-foot, :is(body, #gx) .gx-bronze .gx-lab, :is(body, #gx) .gx-bronze .gx-sub { color: #4d2c0f; }
-:is(body, #gx) .gx-bronze .gx-stamp { border-color: #17541f; color: #17541f; }
-:is(body, #gx) .gx-bronze .gx-failed { border-color: #8c140c; color: #8c140c; }
-:is(body, #gx) .gx-sealed .gx-s-bronze { background-color: #c98d4f; background-image: linear-gradient(128deg, #e9bd88, #b87a3e 60%, #8f5a29); color: #2a1605; border: 2px solid #7d4b1f; box-shadow: 0 2px 8px rgba(58, 30, 6, 0.55); font-family: Georgia, "Palatino Linotype", "Times New Roman", serif; }
+.gx-bronze:not(#gx) .gx-bar { background-color: #6d401a; background-image: linear-gradient(180deg, #7f4d22, #5b3414); color: #ffe4bf; font-variant: small-caps; letter-spacing: 0.12em; }
+.gx-bronze:not(#gx) .gx-name { text-shadow: 0 1px 0 rgba(255, 238, 214, 0.75); }
+.gx-bronze:not(#gx) .gx-kind, .gx-bronze:not(#gx) .gx-qmeta, .gx-bronze:not(#gx) .gx-meta, .gx-bronze:not(#gx) .gx-foot, .gx-bronze:not(#gx) .gx-lab, .gx-bronze:not(#gx) .gx-sub { color: #4d2c0f; }
+.gx-bronze:not(#gx) .gx-stamp { border-color: #17541f; color: #17541f; }
+.gx-bronze:not(#gx) .gx-failed { border-color: #8c140c; color: #8c140c; }
+.gx-sealed:not(#gx) .gx-s-bronze { background-color: #c98d4f; background-image: linear-gradient(128deg, #e9bd88, #b87a3e 60%, #8f5a29); color: #2a1605; border: 2px solid #7d4b1f; box-shadow: 0 2px 8px rgba(58, 30, 6, 0.55); font-family: Georgia, "Palatino Linotype", "Times New Roman", serif; }
 
 /* ---------- Field issue: an Army form, stencilled ---------- */
-:is(body, #gx) .gx-field {
+.gx-field:not(#gx) {
   background-color: #e6e0c6;
   background-image: linear-gradient(165deg, #ece7d0 0%, #e2dbbd 70%, #d9d1ae 100%);
   border: 3px solid #4a5320;
@@ -327,27 +327,27 @@
   color: #1e2110;
   font-family: "Courier New", Courier, monospace;
 }
-:is(body, #gx) .gx-field .gx-bar { background-color: #4a5320; color: #efe9cd; font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
-:is(body, #gx) .gx-field .gx-name { font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; font-weight: normal; font-size: 1.6em; letter-spacing: 0.04em; text-transform: uppercase; }
-:is(body, #gx) .gx-field .gx-kind, :is(body, #gx) .gx-field .gx-qmeta, :is(body, #gx) .gx-field .gx-meta, :is(body, #gx) .gx-field .gx-foot, :is(body, #gx) .gx-field .gx-lab, :is(body, #gx) .gx-field .gx-sub { color: #4a5320; }
-:is(body, #gx) .gx-field .gx-rank { border-radius: 0; }
-:is(body, #gx) .gx-sealed .gx-s-field { background-color: #4a5320; color: #efe9cd; border: 3px solid #2f3514; border-radius: 0; box-shadow: 0 2px 6px rgba(20, 24, 8, 0.55); font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; }
+.gx-field:not(#gx) .gx-bar { background-color: #4a5320; color: #efe9cd; font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.gx-field:not(#gx) .gx-name { font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; font-weight: normal; font-size: 1.6em; letter-spacing: 0.04em; text-transform: uppercase; }
+.gx-field:not(#gx) .gx-kind, .gx-field:not(#gx) .gx-qmeta, .gx-field:not(#gx) .gx-meta, .gx-field:not(#gx) .gx-foot, .gx-field:not(#gx) .gx-lab, .gx-field:not(#gx) .gx-sub { color: #4a5320; }
+.gx-field:not(#gx) .gx-rank { border-radius: 0; }
+.gx-sealed:not(#gx) .gx-s-field { background-color: #4a5320; color: #efe9cd; border: 3px solid #2f3514; border-radius: 0; box-shadow: 0 2px 6px rgba(20, 24, 8, 0.55); font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; }
 
 /* ---------- Curses: any look, in trouble ---------- */
-:is(body, #gx) .gx-cursed { border-color: #b3201a; box-shadow: 0 0 14px rgba(200, 30, 20, 0.6); }
-:is(body, #gx) .gx-cursed .gx-bar { background-color: #8f1712; background-image: none; color: #ffe1dc; border-bottom-color: #5d0d09; }
-:is(body, #gx) .gx-cursed .gx-curse-lv { background-color: #8f1712; color: #ffffff; }
-:is(body, #gx) .gx-cursed::before { border-color: #ff5b4d; }
-:is(body, #gx) .gx-cursed::after { border-color: #ff5b4d; }
+.gx-cursed:not(#gx) { border-color: #b3201a; box-shadow: 0 0 14px rgba(200, 30, 20, 0.6); }
+.gx-cursed:not(#gx) .gx-bar { background-color: #8f1712; background-image: none; color: #ffe1dc; border-bottom-color: #5d0d09; }
+.gx-cursed:not(#gx) .gx-curse-lv { background-color: #8f1712; color: #ffffff; }
+.gx-cursed:not(#gx)::before { border-color: #ff5b4d; }
+.gx-cursed:not(#gx)::after { border-color: #ff5b4d; }
 
 /* ---------- The glow on a good pull: A and up, Elite and up ---------- */
-:is(body, #gx) .gx-l-a, :is(body, #gx) .gx-l-transcendent { box-shadow: 0 0 5px #cd0000, 0 0 20px #ff4a3d; }
-:is(body, #gx) .gx-l-s, :is(body, #gx) .gx-l-ss { box-shadow: 0 0 5px #f06292, 0 0 22px #f8a5c2; }
-:is(body, #gx) .gx-l-sss, :is(body, #gx) .gx-l-mythical { box-shadow: 0 0 6px #cd00cd, 0 0 26px #fc61ff; }
-:is(body, #gx) .gx-l-ex, :is(body, #gx) .gx-l-legendary { box-shadow: 0 0 7px #e0b400, 0 0 30px #ffeb3b; }
-:is(body, #gx) .gx-l-elite { box-shadow: 0 0 5px #1172d9, 0 0 18px #5ba6f5; }
-:is(body, #gx) .gx-l-epic { box-shadow: 0 0 5px #6811d9, 0 0 20px #a263ff; }
-:is(body, #gx) .gx-l-divine { box-shadow: 0 0 6px #ff8c00, 0 0 28px #ffb557; }
+.gx-l-a:not(#gx), .gx-l-transcendent:not(#gx) { box-shadow: 0 0 5px #cd0000, 0 0 20px #ff4a3d; }
+.gx-l-s:not(#gx), .gx-l-ss:not(#gx) { box-shadow: 0 0 5px #f06292, 0 0 22px #f8a5c2; }
+.gx-l-sss:not(#gx), .gx-l-mythical:not(#gx) { box-shadow: 0 0 6px #cd00cd, 0 0 26px #fc61ff; }
+.gx-l-ex:not(#gx), .gx-l-legendary:not(#gx) { box-shadow: 0 0 7px #e0b400, 0 0 30px #ffeb3b; }
+.gx-l-elite:not(#gx) { box-shadow: 0 0 5px #1172d9, 0 0 18px #5ba6f5; }
+.gx-l-epic:not(#gx) { box-shadow: 0 0 5px #6811d9, 0 0 20px #a263ff; }
+.gx-l-divine:not(#gx) { box-shadow: 0 0 6px #ff8c00, 0 0 28px #ffb557; }
 
 
 /* =====================================================================
@@ -359,8 +359,8 @@
    This file names no HTML tags in angle brackets and uses no child
    selectors, because Fiction.live stores those characters as HTML.
    ===================================================================== */
-:is(body, #gx) .gx-sealed .gx-seal fl-ui.inStoryButton,
-:is(body, #gx) .gx-sealed .gx-seal fl-ui.inStoryButton:hover {
+.gx-sealed:not(#gx) .gx-seal fl-ui.inStoryButton,
+.gx-sealed:not(#gx) .gx-seal fl-ui.inStoryButton:hover {
   display: block;
   width: auto;
   margin: -0.8em -1em -0.9em;
@@ -376,8 +376,8 @@
   text-align: center;
   cursor: pointer;
 }
-:is(body, #gx) .gx-sealed .gx-seal .gx-press { display: block; margin: 0; padding: 0; }
-:is(body, #gx) .gx-sealed .gx-new { animation: gx-open 0.5s ease-out both; }
+.gx-sealed:not(#gx) .gx-seal .gx-press { display: block; margin: 0; padding: 0; }
+.gx-sealed:not(#gx) .gx-new { animation: gx-open 0.5s ease-out both; }
 @keyframes gx-open {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: none; }
@@ -392,20 +392,20 @@
    them, each sealed token with its seal under it. Code blocks without
    a gacha box are left alone.
    ===================================================================== */
-:is(body, #gx) pre:has(code.language-fiction\.live .gx-box),
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) {
+pre:not(#gx):has(code.language-fiction\.live .gx-box),
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) {
   display: block;
   line-height: 0;
   white-space: normal;
 }
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) { visibility: hidden; }
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) .gx-box,
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) .gx-seal,
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) .gx-big,
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) .gx-tap,
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton {
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) { visibility: hidden; }
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) .gx-box,
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) .gx-seal,
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) .gx-big,
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) .gx-tap,
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton {
   visibility: visible;
 }
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) .gx-seal .gx-press { visibility: hidden; line-height: 0; }
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) .gx-tap,
-:is(body, #gx) pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 1.4; }
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) .gx-seal .gx-press { visibility: hidden; line-height: 0; }
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) .gx-tap,
+pre:not(#gx) code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 1.4; }
