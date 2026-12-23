@@ -906,10 +906,13 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
       }
       if (!q || !t) return;
       if (where === "name" && !/[a-z]/.test(t)) { q.name += " " + t; return; }
-      if (where === "name" && (x = t.match(/^(?:(.*?)\s·\s)?Rank\s(EX|S{1,3}|[A-F])(?:\s·\s(.*))?$/))) { q.series = x[1] || ""; q.rank = x[2]; q.time = x[3] || ""; where = "text"; return; }
+      if (where === "name" && (x = t.match(/^(?:(.*?)\s·\s)?Rank\s(EX|S{1,3}|[A-F])(?:\s·\s(.*))?$/))) { q.series = x[1] || q._pend || ""; delete q._pend; q.rank = x[2]; q.time = x[3] || ""; where = "text"; return; }
+      if (where === "name" && !q._pend) { q._pend = t; return; }          /* a long series sits on its own line above the rank */
+      if (q._pend) { q.text = q._pend; delete q._pend; where = "text"; }
       if ((x = t.match(/^Reward:\s*(.*)$/i))) { q.reward = x[1]; where = "reward"; return; }
       if (where === "reward") q.reward += " " + t; else { q.text = (q.text ? q.text + " " : "") + t; where = "text"; }
     });
+    b.quests.forEach(function (x) { if (x._pend) { x.text = (x._pend + " " + x.text).trim(); delete x._pend; } });
     b.foot = secs.length > 2 ? join(rows(secs.length - 1)) : "";
     if (!b.quests.length) b.quests = [blankQuest()];
     return b;
