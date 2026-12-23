@@ -18,7 +18,8 @@
    4. Quests           the board, and the COMPLETE stamp
    5. Feats, tickets, curses, panels
    6. Sealed boxes     the reader clicks to open the token
-   7. The five looks   Star card, Panel, Terminal, Bronze, Field issue
+   7. The six looks    Star card, Panel, Terminal, Bronze, Field issue,
+                       Pixel shop
 
    Every look sets its own background and text colour, so a box reads
    the same on AO3's white pages and on the dark Reversi skin.
@@ -246,7 +247,7 @@
 
 
 /* =====================================================================
-   7. THE FIVE LOOKS
+   7. THE SIX LOOKS
    ===================================================================== */
 
 /* ---------- Star card: yellow card with the folds still in it ---------- */
@@ -341,6 +342,48 @@
 .gx-field .gx-kind, .gx-field .gx-qmeta, .gx-field .gx-meta, .gx-field .gx-foot, .gx-field .gx-lab, .gx-field .gx-sub { color: #4a5320; }
 .gx-field .gx-rank { border-radius: 0; }
 .gx-sealed .gx-s-field { background-color: #4a5320; color: #efe9cd; border: 3px solid #2f3514; border-radius: 0; box-shadow: 0 2px 6px rgba(20, 24, 8, 0.55); font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; }
+
+/* ---------- Pixel shop: a menu window in an old RPG ---------- */
+.gx-pixel {
+  background-color: #14147a;
+  background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%);
+  border: 4px solid #f4f4f4;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #14143c;
+  color: #ffffff;
+  font-family: "Lucida Console", Monaco, "Courier New", monospace;
+  padding-bottom: 1.5em;
+}
+.gx-pixel::after { content: "\25BC"; position: absolute; right: 0.7em; bottom: 0.35em; color: #ffe45c; font-size: 0.8em; line-height: 1; }
+.gx-pixel .gx-bar { background-color: transparent; color: #ffe45c; border-bottom: 3px solid #f4f4f4; letter-spacing: 0.1em; text-transform: uppercase; }
+.gx-pixel .gx-name { font-size: 1.25em; letter-spacing: 0.04em; text-transform: uppercase; text-shadow: 2px 2px 0 #000000; }
+.gx-pixel .gx-name::before { content: "\25B6\00A0"; color: #ffe45c; text-shadow: none; }
+.gx-pixel .gx-kind, .gx-pixel .gx-qmeta, .gx-pixel .gx-meta, .gx-pixel .gx-lab, .gx-pixel .gx-sub { color: #b9c4ff; }
+.gx-pixel .gx-foot { color: #ffe45c; }
+.gx-pixel .gx-kind { padding-left: 1.6em; }
+.gx-pixel .gx-rank, .gx-pixel .gx-chip, .gx-pixel .gx-st strong, .gx-pixel .gx-ticket, .gx-pixel .gx-btn { border-radius: 0; }
+.gx-pixel .gx-rank { box-shadow: 0 0 0 2px #f4f4f4, 3px 3px 0 2px #000000; }
+.gx-pixel .gx-text { padding-top: 0.8em; border-top: 3px solid #f4f4f4; margin-left: -1.3em; margin-right: -1.3em; padding-left: 1.3em; padding-right: 1.3em; }
+.gx-pixel .gx-text + .gx-text { padding-top: 0; border-top: 0; }
+.gx-pixel .gx-st { border-bottom: 1px dotted rgba(244, 244, 244, 0.45); }
+.gx-pixel .gx-reward strong, .gx-pixel .gx-resolve strong, .gx-pixel .gx-line strong { color: #ffe45c; }
+.gx-pixel .gx-hr { border-top: 3px solid #f4f4f4; }
+.gx-pixel .gx-btn { border-width: 2px; color: #ffe45c; }
+.gx-pixel.gx-board .gx-bar { margin-bottom: 0.2em; }
+.gx-pixel .gx-quest { border-bottom: 2px dotted rgba(244, 244, 244, 0.5); }
+.gx-pixel .gx-quest:last-of-type { border-bottom: 0; }
+.gx-pixel .gx-quest .gx-text { margin: 0.45em 0 0 1.3em; padding: 0; border-top: 0; }
+.gx-pixel .gx-qname { text-transform: uppercase; letter-spacing: 0.03em; }
+.gx-pixel .gx-tick { color: #ffe45c; }
+.gx-pixel .gx-stamp { border: 3px solid #5dff8f; border-radius: 0; color: #5dff8f; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-size: 1em; transform: none; }
+.gx-pixel .gx-failed { border-color: #ff6b6b; color: #ff6b6b; }
+.gx-pixel.gx-cursed { background-color: #3a0a14; background-image: linear-gradient(180deg, #5a1220 0%, #3a0a14 50%, #22050b 100%); border-color: #f4f4f4; box-shadow: 0 0 0 2px #1c0308; }
+.gx-pixel.gx-cursed .gx-bar { background-color: transparent; color: #ff8a8a; border-bottom-color: #f4f4f4; }
+.gx-pixel.gx-cursed .gx-name::before, .gx-pixel.gx-cursed::after { color: #ff8a8a; }
+.gx-pixel.gx-cursed .gx-kind { color: #f0b9c0; }
+.gx-pixel.gx-cursed .gx-reward strong, .gx-pixel.gx-cursed .gx-resolve strong { color: #ff8a8a; }
+.gx-pixel .gx-curse-lv { background-color: #8f1712; color: #ffffff; }
+.gx-sealed .gx-s-pixel { background-color: #14147a; background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%); color: #ffe45c; border: 4px solid #f4f4f4; border-radius: 8px; box-shadow: 0 0 0 2px #14143c; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
 
 /* ---------- Curses: any look, in trouble ---------- */
 .gx-cursed { border-color: #b3201a; box-shadow: 0 0 14px rgba(200, 30, 20, 0.6); }

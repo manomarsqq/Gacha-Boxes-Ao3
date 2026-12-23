@@ -237,7 +237,7 @@
 
 
 /* =====================================================================
-   7. THE FIVE LOOKS
+   7. THE SIX LOOKS
    ===================================================================== */
 
 /* ---------- Star card: yellow card with the folds still in it ---------- */
@@ -332,6 +332,48 @@
 .gx-field:not(#gx) .gx-kind, .gx-field:not(#gx) .gx-qmeta, .gx-field:not(#gx) .gx-meta, .gx-field:not(#gx) .gx-foot, .gx-field:not(#gx) .gx-lab, .gx-field:not(#gx) .gx-sub { color: #4a5320; }
 .gx-field:not(#gx) .gx-rank { border-radius: 0; }
 .gx-sealed:not(#gx) .gx-s-field { background-color: #4a5320; color: #efe9cd; border: 3px solid #2f3514; border-radius: 0; box-shadow: 0 2px 6px rgba(20, 24, 8, 0.55); font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; }
+
+/* ---------- Pixel shop: a menu window in an old RPG ---------- */
+.gx-pixel:not(#gx) {
+  background-color: #14147a;
+  background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%);
+  border: 4px solid #f4f4f4;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #14143c;
+  color: #ffffff;
+  font-family: "Lucida Console", Monaco, "Courier New", monospace;
+  padding-bottom: 1.5em;
+}
+.gx-pixel:not(#gx)::after { content: "\25BC"; position: absolute; right: 0.7em; bottom: 0.35em; color: #ffe45c; font-size: 0.8em; line-height: 1; }
+.gx-pixel:not(#gx) .gx-bar { background-color: transparent; color: #ffe45c; border-bottom: 3px solid #f4f4f4; letter-spacing: 0.1em; text-transform: uppercase; }
+.gx-pixel:not(#gx) .gx-name { font-size: 1.25em; letter-spacing: 0.04em; text-transform: uppercase; text-shadow: 2px 2px 0 #000000; }
+.gx-pixel:not(#gx) .gx-name::before { content: "\25B6\00A0"; color: #ffe45c; text-shadow: none; }
+.gx-pixel:not(#gx) .gx-kind, .gx-pixel:not(#gx) .gx-qmeta, .gx-pixel:not(#gx) .gx-meta, .gx-pixel:not(#gx) .gx-lab, .gx-pixel:not(#gx) .gx-sub { color: #b9c4ff; }
+.gx-pixel:not(#gx) .gx-foot { color: #ffe45c; }
+.gx-pixel:not(#gx) .gx-kind { padding-left: 1.6em; }
+.gx-pixel:not(#gx) .gx-rank, .gx-pixel:not(#gx) .gx-chip, .gx-pixel:not(#gx) .gx-st strong, .gx-pixel:not(#gx) .gx-ticket, .gx-pixel:not(#gx) .gx-btn { border-radius: 0; }
+.gx-pixel:not(#gx) .gx-rank { box-shadow: 0 0 0 2px #f4f4f4, 3px 3px 0 2px #000000; }
+.gx-pixel:not(#gx) .gx-text { padding-top: 0.8em; border-top: 3px solid #f4f4f4; margin-left: -1.3em; margin-right: -1.3em; padding-left: 1.3em; padding-right: 1.3em; }
+.gx-pixel:not(#gx) .gx-text + .gx-text { padding-top: 0; border-top: 0; }
+.gx-pixel:not(#gx) .gx-st { border-bottom: 1px dotted rgba(244, 244, 244, 0.45); }
+.gx-pixel:not(#gx) .gx-reward strong, .gx-pixel:not(#gx) .gx-resolve strong, .gx-pixel:not(#gx) .gx-line strong { color: #ffe45c; }
+.gx-pixel:not(#gx) .gx-hr { border-top: 3px solid #f4f4f4; }
+.gx-pixel:not(#gx) .gx-btn { border-width: 2px; color: #ffe45c; }
+.gx-pixel:not(#gx).gx-board .gx-bar { margin-bottom: 0.2em; }
+.gx-pixel:not(#gx) .gx-quest { border-bottom: 2px dotted rgba(244, 244, 244, 0.5); }
+.gx-pixel:not(#gx) .gx-quest:last-of-type { border-bottom: 0; }
+.gx-pixel:not(#gx) .gx-quest .gx-text { margin: 0.45em 0 0 1.3em; padding: 0; border-top: 0; }
+.gx-pixel:not(#gx) .gx-qname { text-transform: uppercase; letter-spacing: 0.03em; }
+.gx-pixel:not(#gx) .gx-tick { color: #ffe45c; }
+.gx-pixel:not(#gx) .gx-stamp { border: 3px solid #5dff8f; border-radius: 0; color: #5dff8f; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-size: 1em; transform: none; }
+.gx-pixel:not(#gx) .gx-failed { border-color: #ff6b6b; color: #ff6b6b; }
+.gx-pixel:not(#gx).gx-cursed { background-color: #3a0a14; background-image: linear-gradient(180deg, #5a1220 0%, #3a0a14 50%, #22050b 100%); border-color: #f4f4f4; box-shadow: 0 0 0 2px #1c0308; }
+.gx-pixel:not(#gx).gx-cursed .gx-bar { background-color: transparent; color: #ff8a8a; border-bottom-color: #f4f4f4; }
+.gx-pixel:not(#gx).gx-cursed .gx-name::before, .gx-pixel:not(#gx).gx-cursed::after { color: #ff8a8a; }
+.gx-pixel:not(#gx).gx-cursed .gx-kind { color: #f0b9c0; }
+.gx-pixel:not(#gx).gx-cursed .gx-reward strong, .gx-pixel:not(#gx).gx-cursed .gx-resolve strong { color: #ff8a8a; }
+.gx-pixel:not(#gx) .gx-curse-lv { background-color: #8f1712; color: #ffffff; }
+.gx-sealed:not(#gx) .gx-s-pixel { background-color: #14147a; background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%); color: #ffe45c; border: 4px solid #f4f4f4; border-radius: 8px; box-shadow: 0 0 0 2px #14143c; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
 
 /* ---------- Curses: any look, in trouble ---------- */
 .gx-cursed:not(#gx) { border-color: #b3201a; box-shadow: 0 0 14px rgba(200, 30, 20, 0.6); }

@@ -112,7 +112,8 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
    4. Quests           the board, and the COMPLETE stamp
    5. Feats, tickets, curses, panels
    6. Sealed boxes     the reader clicks to open the token
-   7. The five looks   Star card, Panel, Terminal, Bronze, Field issue
+   7. The six looks    Star card, Panel, Terminal, Bronze, Field issue,
+                       Pixel shop
 
    Every look sets its own background and text colour, so a box reads
    the same on AO3's white pages and on the dark Reversi skin.
@@ -340,7 +341,7 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 
 
 /* =====================================================================
-   7. THE FIVE LOOKS
+   7. THE SIX LOOKS
    ===================================================================== */
 
 /* ---------- Star card: yellow card with the folds still in it ---------- */
@@ -435,6 +436,48 @@ body[data-site="ao3"] [data-for="fl"], body[data-site="fl"] [data-for="ao3"] { d
 .gx-field .gx-kind, .gx-field .gx-qmeta, .gx-field .gx-meta, .gx-field .gx-foot, .gx-field .gx-lab, .gx-field .gx-sub { color: #4a5320; }
 .gx-field .gx-rank { border-radius: 0; }
 .gx-sealed .gx-s-field { background-color: #4a5320; color: #efe9cd; border: 3px solid #2f3514; border-radius: 0; box-shadow: 0 2px 6px rgba(20, 24, 8, 0.55); font-family: Stencil, "Stencil Std", Impact, "Arial Narrow", Arial, sans-serif; }
+
+/* ---------- Pixel shop: a menu window in an old RPG ---------- */
+.gx-pixel {
+  background-color: #14147a;
+  background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%);
+  border: 4px solid #f4f4f4;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #14143c;
+  color: #ffffff;
+  font-family: "Lucida Console", Monaco, "Courier New", monospace;
+  padding-bottom: 1.5em;
+}
+.gx-pixel::after { content: "\25BC"; position: absolute; right: 0.7em; bottom: 0.35em; color: #ffe45c; font-size: 0.8em; line-height: 1; }
+.gx-pixel .gx-bar { background-color: transparent; color: #ffe45c; border-bottom: 3px solid #f4f4f4; letter-spacing: 0.1em; text-transform: uppercase; }
+.gx-pixel .gx-name { font-size: 1.25em; letter-spacing: 0.04em; text-transform: uppercase; text-shadow: 2px 2px 0 #000000; }
+.gx-pixel .gx-name::before { content: "\25B6\00A0"; color: #ffe45c; text-shadow: none; }
+.gx-pixel .gx-kind, .gx-pixel .gx-qmeta, .gx-pixel .gx-meta, .gx-pixel .gx-lab, .gx-pixel .gx-sub { color: #b9c4ff; }
+.gx-pixel .gx-foot { color: #ffe45c; }
+.gx-pixel .gx-kind { padding-left: 1.6em; }
+.gx-pixel .gx-rank, .gx-pixel .gx-chip, .gx-pixel .gx-st strong, .gx-pixel .gx-ticket, .gx-pixel .gx-btn { border-radius: 0; }
+.gx-pixel .gx-rank { box-shadow: 0 0 0 2px #f4f4f4, 3px 3px 0 2px #000000; }
+.gx-pixel .gx-text { padding-top: 0.8em; border-top: 3px solid #f4f4f4; margin-left: -1.3em; margin-right: -1.3em; padding-left: 1.3em; padding-right: 1.3em; }
+.gx-pixel .gx-text + .gx-text { padding-top: 0; border-top: 0; }
+.gx-pixel .gx-st { border-bottom: 1px dotted rgba(244, 244, 244, 0.45); }
+.gx-pixel .gx-reward strong, .gx-pixel .gx-resolve strong, .gx-pixel .gx-line strong { color: #ffe45c; }
+.gx-pixel .gx-hr { border-top: 3px solid #f4f4f4; }
+.gx-pixel .gx-btn { border-width: 2px; color: #ffe45c; }
+.gx-pixel.gx-board .gx-bar { margin-bottom: 0.2em; }
+.gx-pixel .gx-quest { border-bottom: 2px dotted rgba(244, 244, 244, 0.5); }
+.gx-pixel .gx-quest:last-of-type { border-bottom: 0; }
+.gx-pixel .gx-quest .gx-text { margin: 0.45em 0 0 1.3em; padding: 0; border-top: 0; }
+.gx-pixel .gx-qname { text-transform: uppercase; letter-spacing: 0.03em; }
+.gx-pixel .gx-tick { color: #ffe45c; }
+.gx-pixel .gx-stamp { border: 3px solid #5dff8f; border-radius: 0; color: #5dff8f; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-size: 1em; transform: none; }
+.gx-pixel .gx-failed { border-color: #ff6b6b; color: #ff6b6b; }
+.gx-pixel.gx-cursed { background-color: #3a0a14; background-image: linear-gradient(180deg, #5a1220 0%, #3a0a14 50%, #22050b 100%); border-color: #f4f4f4; box-shadow: 0 0 0 2px #1c0308; }
+.gx-pixel.gx-cursed .gx-bar { background-color: transparent; color: #ff8a8a; border-bottom-color: #f4f4f4; }
+.gx-pixel.gx-cursed .gx-name::before, .gx-pixel.gx-cursed::after { color: #ff8a8a; }
+.gx-pixel.gx-cursed .gx-kind { color: #f0b9c0; }
+.gx-pixel.gx-cursed .gx-reward strong, .gx-pixel.gx-cursed .gx-resolve strong { color: #ff8a8a; }
+.gx-pixel .gx-curse-lv { background-color: #8f1712; color: #ffffff; }
+.gx-sealed .gx-s-pixel { background-color: #14147a; background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%); color: #ffe45c; border: 4px solid #f4f4f4; border-radius: 8px; box-shadow: 0 0 0 2px #14143c; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
 
 /* ---------- Curses: any look, in trouble ---------- */
 .gx-cursed { border-color: #b3201a; box-shadow: 0 0 14px rgba(200, 30, 20, 0.6); }
@@ -790,6 +833,88 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
     return b;
   }
 
+  /* ---------- 8-bit text boxes: a frame of ╔ ║ ╠ ╟ ╚ lines ----------
+     What box.py in the Bleach vault prints. Items open with the token (★★ 2-STAR), curses with
+     !! CURSE !!, quest boards with their title. A ▶ marks the name, which comes back in
+     capitals, the way the frame shows it, and a ▼ in the last corner is only decoration. */
+  function readFrames(lines) {
+    var frames = [], cur = null;
+    lines.forEach(function (l) {
+      var t = l.trim(), m;
+      if (/^╔/.test(t)) { cur = [[]]; return; }
+      if (!cur) return;
+      if (/^╚/.test(t)) { frames.push(cur); cur = null; return; }
+      if (/^╠/.test(t)) { cur.push([]); return; }
+      if (/^╟/.test(t)) { cur[cur.length - 1].push(null); return; }
+      if ((m = t.match(/^║ ?(.*?) ?║$/))) cur[cur.length - 1].push(m[1].replace(/\s*▼$/, "").replace(/\s+$/, ""));
+    });
+    if (cur) frames.push(cur);                     /* a frame cut off at the bottom still reads */
+    return frames.map(readFrame).filter(Boolean);
+  }
+  function readFrame(secs) {
+    var rows = function (i) { return (secs[i] || []).filter(function (r) { return r !== null; }); };
+    var join = function (rs) { return rs.map(function (r) { return r.trim(); }).filter(Boolean).join(" "); };
+    var up = function (s) { return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
+    var head = rows(0)[0] || "", id = rows(1), b, m, where = "";
+    var n = 1; while (n < id.length && !/[a-z]/.test(id[n])) n++;       /* a long name runs on in capitals */
+    var name = join([String(id[0] || "").replace(/^▶\s*/, "")].concat(id.slice(1, n))), rest = id.slice(n);
+
+    if (/★|-STAR\b/.test(head)) {
+      b = blank("item"); b.name = name;
+      b.token = /EX-STAR/.test(head) ? "EX" : inList(TOKENS, String((head.match(/★/g) || []).length));
+      var kind = join(rest).split(/\s·\s/);
+      b.cat = kind[0] || ""; b.rank = (kind[1] || "").replace(/^Rank\s+/, ""); b.series = kind.slice(2).join(" · ");
+      b.text = join(rows(2));
+      STATS.forEach(function (s) { b.stats[s] = "F"; });
+      var meta = [];
+      rows(3).forEach(function (r) {
+        r = r.trim();
+        if (!r) return;
+        if (/^(MAG|MEM|MIG|MIN|MOT|MOX|MUT|MYT)\s/.test(r)) r.replace(/\b(MAG|MEM|MIG|MIN|MOT|MOX|MUT|MYT)\s+(EX|S{1,3}|[A-F])\b/g, function (x, s, v) { b.stats[SHORT[cap(s)]] = v; return ""; });
+        else if (/^Giftable$/i.test(r)) meta.push("Gift: Yes");
+        else if ((m = r.match(/^Grows:\s*(.+)$/i))) meta.push("Growth: " + up(m[1]));
+        else meta.push(r);
+      });
+      b.meta = meta.join("\n");
+      return b;
+    }
+    if (/^!!\s*CURSE/i.test(head)) {
+      b = blank("curse"); b.name = name;
+      b.level = (rest[0] || "").trim(); b.series = join(rest.slice(1));
+      b.text = join(rows(2));
+      rows(3).forEach(function (r) {
+        var t = r.trim(), x;
+        if ((x = t.match(/^CLEAR:\s*(.*)$/i))) { b.resolve = x[1]; where = "clear"; }
+        else if ((x = t.match(/^(?:Payout|Reward):\s*(.*)$/i))) { b.reward = x[1].replace(/-STAR\b/g, "-Star"); where = "pay"; }
+        else if (t && where === "clear") b.resolve += " " + t;
+        else if (t && where === "pay") b.reward += " " + t;
+      });
+      return b;
+    }
+    /* anything else is a quest board: title (and clock) on top, then the quests */
+    b = blank("board"); b.quests = [];
+    m = head.match(/^(.+?)(?:\s{2,}(\S.*))?$/) || ["", head, ""];
+    b.title = m[1] === m[1].toUpperCase() ? up(m[1]) : m[1]; b.clock = m[2] || "";
+    var q = null;
+    (secs[1] || []).forEach(function (r) {
+      if (r === null) { q = null; return; }
+      var h = r.match(/^\[(.?)\]\s+(.+)$/), t = r.trim(), x;
+      if (h) {
+        q = blankQuest(); b.quests.push(q); where = "name"; q.name = h[2].trim();
+        q.state = /x|✓/i.test(h[1]) ? "done" : /[-!✗]/.test(h[1]) ? "fail" : "open";
+        return;
+      }
+      if (!q || !t) return;
+      if (where === "name" && !/[a-z]/.test(t)) { q.name += " " + t; return; }
+      if (where === "name" && (x = t.match(/^(?:(.*?)\s·\s)?Rank\s(EX|S{1,3}|[A-F])(?:\s·\s(.*))?$/))) { q.series = x[1] || ""; q.rank = x[2]; q.time = x[3] || ""; where = "text"; return; }
+      if ((x = t.match(/^Reward:\s*(.*)$/i))) { q.reward = x[1]; where = "reward"; return; }
+      if (where === "reward") q.reward += " " + t; else { q.text = (q.text ? q.text + " " : "") + t; where = "text"; }
+    });
+    b.foot = secs.length > 2 ? join(rows(secs.length - 1)) : "";
+    if (!b.quests.length) b.quests = [blankQuest()];
+    return b;
+  }
+
   /* one code block or quoted block; strict = only answer if it's clearly a gacha box */
   function readBlock(src, strict) {
     var lines = src.replace(/\t/g, "    ").split("\n").map(function (l) { return l.replace(/\s+$/, ""); });
@@ -797,6 +922,7 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
     while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
     if (!lines.length) return [];
     var first = lines[0].trim(), m;
+    if (lines.some(function (l) { return /^\s*╔/.test(l); })) return readFrames(lines);
 
     if (lines.some(function (l) { return /^\[[^\]]+\].*\|\s*(Rank|Target) |^\[Curse\].*\|/.test(l); })) {
       var rolls = splitAt(lines, function (l) { return /^\[[^\]]+\].*\|\s*(Rank|Target) |^\[Curse\].*\|/.test(l); }).map(readRoll).filter(Boolean), board = null;
@@ -999,7 +1125,7 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
       var T = function (s, r) { var n = (r || el).querySelector(s); return n ? n.textContent.trim() : ""; };
       var ps = function (s, r) { return [].map.call((r || el).querySelectorAll(s), unfmt).join("\n\n"); };
       var type = (el.className.match(/\bgx-(item|board|done|feat|curse|panel)\b/) || [])[1] || "panel", b = blank(type);
-      look = (el.className.match(/\bgx-(card|hud|term|bronze|field)\b/) || [])[1] || look;
+      look = (el.className.match(/\bgx-(card|hud|term|bronze|field|pixel)\b/) || [])[1] || look;
       var strip = function (s) { return s.replace(/\*\*/g, ""); };
       var rew = function (r) { return ps(".gx-reward", r).replace(/^\*\*Reward:\*\*\s*/, ""); };
       var kind = el.querySelector(".gx-kind"), barT = T(".gx-bar strong");
@@ -1183,7 +1309,7 @@ pre code.language-fiction\.live:has(.gx-box) fl-ui.inStoryButton { line-height: 
   }
 
   /* ---------- State ---------- */
-  var KEY = "gacha-boxes-ao3:v1", LOOKS = [["card", "Star card"], ["hud", "Panel"], ["term", "Terminal"], ["bronze", "Bronze plate"], ["field", "Field issue"]];
+  var KEY = "gacha-boxes-ao3:v1", LOOKS = [["card", "Star card"], ["hud", "Panel"], ["term", "Terminal"], ["bronze", "Bronze plate"], ["field", "Field issue"], ["pixel", "Pixel shop"]];
   var TYPE_LABEL = { item: "Item or pull", board: "Quest board", done: "Quest finished", feat: "Feat or deed", panel: "Panel (tickets, slots, status)", curse: "Curse" };
   function exampleState() {
     return { look: "card", boxes: [

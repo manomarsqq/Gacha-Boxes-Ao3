@@ -13,7 +13,8 @@ A work can only use one Work Skin. If yours already has one, paste this CSS unde
 ## What it makes
 
 - **Boxes:** item pulls, Chaos Gacha pulls, quests, quest boards, feats, curses and ticket stubs.
-- **Looks:** Star card, Panel, Terminal, Bronze plate and Field issue.
+- **Looks:** Star card, Panel, Terminal, Bronze plate, Field issue and Pixel shop (a menu window in an old RPG).
+- **It reads what you paste:** the usual chapter boxes, `omni_roll.py`'s output, this page's own code, and the 8-bit text boxes (the ones framed in ╔ ║ ╚ lines) that `box.py` prints in the Bleach vault: items, curses and quest boards. Names in those come back in capitals, as the frame shows them.
 - **Sealed tokens:** the reader taps the token to see what was inside.
 - **Rank and rarity colours** are the ones the two sites use.
 
